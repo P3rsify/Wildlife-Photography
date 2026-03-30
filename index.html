@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shayan Zadeh Photography — Still. Wild. True.</title>
+<meta name="description" content="Wildlife photography from the Surrey Hills AONB and surrounding countryside. Prints available. Canon 7D Mark II · Sigma 150–600mm.">
+
+<!-- Open Graph -->
+<meta property="og:type"        content="website">
+<meta property="og:site_name"   content="Shayan Zadeh Photography">
+<meta property="og:title"       content="Shayan Zadeh Photography — Still. Wild. True.">
+<meta property="og:description" content="Wildlife photography from the Surrey Hills AONB and surrounding countryside. Prints available.">
+<meta property="og:url"         content="https://www.shayanzadehphotography.com">
+<meta property="og:image"       content="https://www.shayanzadehphotography.com/images/full/heron.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt"   content="Grey Heron — Shayan Zadeh Photography">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="Shayan Zadeh Photography — Still. Wild. True.">
+<meta name="twitter:description" content="Wildlife photography from the Surrey Hills AONB and surrounding countryside. Prints available.">
+<meta name="twitter:image"       content="https://www.shayanzadehphotography.com/images/full/heron.jpg">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231C2B1A' rx='5'/><text x='16' y='23' font-family='Georgia,serif' font-size='17' fill='%23C8A84B' text-anchor='middle' font-style='italic'>Sz</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════
+   TOKENS
+═══════════════════════════ */
+:root {
+  --deep:    #0E1A0D;
+  --forest:  #1C2B1A;
+  --surface: #243521;
+  --moss:    #3D5C38;
+  --sage:    #7A9B6F;
+  --gold:    #C8A84B;
+  --gold-dim:#8E7435;
+  --cream:   #F5EFE0;
+  --warm:    #D8CEB8;
+  --muted:   #8A8070;
+  --nav-h:   64px;
+  --ease:    cubic-bezier(0.25,0.46,0.45,0.94);
+  --ease-out:cubic-bezier(0.0,0.0,0.2,1);
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+img { display:block; max-width:100%; }
+a { color: inherit; }
+button { font-family: inherit; }
+
+/* ═══════════════════════════
+   NAV
+═══════════════════════════ */
+#nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  height: var(--nav-h);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px,5vw,64px);
+  transition: background .4s, box-shadow .4s;
+}
+#nav.scrolled {
+  background: rgba(14,26,13,.93);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(200,168,75,.08);
+}
+
+.nav-brand { text-decoration:none; }
+.nav-brand-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px; font-weight: 300; font-style: italic;
+  color: var(--cream); letter-spacing: .03em;
+}
+.nav-brand-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7px; font-weight: 600; letter-spacing: .38em;
+  text-transform: uppercase; color: var(--gold);
+  display: block; margin-top: 1px;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 40px; list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(245,239,224,.6);
+  transition: color .25s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--gold); }
+
+/* World switch button */
+
+/* Hamburger — mobile only */
+#nav-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 8px;
+}
+#nav-toggle span {
+  display: block; width: 22px; height: 1px; background: var(--cream);
+  transition: transform .35s var(--ease), opacity .25s;
+}
+#nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+#nav-toggle.open span:nth-child(2) { opacity:0; }
+#nav-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+#nav-drawer {
+  display: none; position:fixed; top: var(--nav-h); left:0; right:0;
+  background: rgba(14,26,13,.97); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 24px clamp(20px,5vw,48px) 32px;
+  border-bottom: 1px solid rgba(200,168,75,.1);
+  z-index: 999;
+  transform: translateY(-8px); opacity:0;
+  transition: transform .3s var(--ease), opacity .3s;
+}
+#nav-drawer.open {
+  transform: translateY(0); opacity:1;
+}
+#nav-drawer ul { list-style: none; }
+#nav-drawer li { border-bottom: 1px solid rgba(245,239,224,.05); }
+#nav-drawer a {
+  display: block; padding: 16px 0;
+  font-family: 'EB Garamond', serif; font-size: 28px;
+  font-style: italic; font-weight: 300;
+  color: var(--cream); text-decoration: none;
+  transition: color .2s;
+}
+#nav-drawer a:hover { color: var(--gold); }
+
+/* ═══════════════════════════
+   PAGES
+═══════════════════════════ */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ═══════════════════════════
+   TRANSITION OVERLAY
+═══════════════════════════ */
+#page-overlay {
+  position: fixed; inset:0; background: var(--deep);
+  z-index: 8000; pointer-events:none;
+  opacity:0; transition: opacity .4s var(--ease);
+}
+#page-overlay.active { opacity:1; pointer-events:all; }
+
+/* ═══════════════════════════
+   SCROLL REVEAL — DARKROOM
+═══════════════════════════ */
+.reveal {
+  opacity:0; transform: translateY(22px);
+  transition: opacity .85s var(--ease-out), transform .85s var(--ease-out);
+}
+.reveal.visible { opacity:1; transform: translateY(0); }
+
+/* Photo elements develop from darkness, bottom-up */
+.photo-reveal {
+  clip-path: inset(100% 0 0 0);
+  filter: brightness(.05);
+  transition: clip-path 1.25s var(--ease-out), filter 1.5s .15s var(--ease-out);
+}
+.photo-reveal.visible { clip-path: inset(0% 0 0 0); filter: brightness(1); }
+
+.rd1 { transition-delay:.09s; }
+.rd2 { transition-delay:.2s; }
+.rd3 { transition-delay:.32s; }
+.rd4 { transition-delay:.46s; }
+
+/* ═══════════════════════════
+   SHARED
+═══════════════════════════ */
+.eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 600; letter-spacing: .38em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 16px; display: block;
+}
+.section-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(32px,4.5vw,52px); font-weight: 300;
+  line-height: 1.1; color: var(--cream);
+}
+.section-title em { color: var(--gold); font-style: italic; }
+
+.btn {
+  display: inline-block; text-decoration:none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .24em;
+  text-transform: uppercase; padding: 14px 28px;
+  transition: transform .28s var(--ease), background .25s, color .25s, border-color .25s;
+  cursor: pointer; border: none;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--gold); color: var(--deep); }
+.btn-solid:hover { background: var(--cream); }
+.btn-outline {
+  border: 1px solid rgba(200,168,75,.35); color: var(--warm);
+  background: transparent;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--cream); }
+
+footer {
+  padding: clamp(36px,5vw,56px) clamp(20px,5vw,72px);
+  border-top: 1px solid rgba(245,239,224,.05);
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-brand {
+  font-family: 'EB Garamond', serif; font-size: 20px;
+  font-style: italic; font-weight: 300; color: var(--gold); opacity: .5;
+}
+.footer-mid {
+  font-family: 'Montserrat', sans-serif; font-size: 8px;
+  font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(245,239,224,.2);
+}
+.footer-copy {
+  font-family: 'Montserrat', sans-serif; font-size: 9px;
+  color: rgba(245,239,224,.18);
+}
+
+/* ═══════════════════════════
+   FIELD NOTES TOOLTIP (EXIF)
+═══════════════════════════ */
+#exif-tip {
+  position:fixed; z-index:9500; pointer-events:none;
+  background: rgba(14,26,13,.96); backdrop-filter:blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(200,168,75,.22);
+  border-top: 2px solid var(--gold);
+  padding: 14px 18px 12px; min-width:215px;
+  opacity:0; transform:translateY(5px);
+  transition: opacity .15s, transform .15s;
+}
+#exif-tip.show { opacity:1; transform:translateY(0); }
+.et-species {
+  font-family:'EB Garamond',serif; font-style:italic;
+  font-size:15px; color:var(--cream); margin-bottom:9px;
+}
+.et-row {
+  display:flex; justify-content:space-between; gap:16px; margin-bottom:4px;
+}
+.et-key {
+  font-family:'Space Mono',monospace; font-size:7.5px;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--sage); flex-shrink:0;
+}
+.et-val {
+  font-family:'Space Mono',monospace; font-size:7.5px;
+  color:rgba(245,239,224,.5); text-align:right;
+}
+.et-settings {
+  font-family:'Space Mono',monospace; font-size:8px;
+  color:var(--gold); opacity:.8; margin-top:9px;
+  border-top:1px solid rgba(245,239,224,.07); padding-top:9px;
+  letter-spacing:.05em; white-space:nowrap;
+}
+
+/* ═══════════════════════════
+   LIGHTBOX
+═══════════════════════════ */
+#lightbox {
+  position:fixed; inset:0; z-index:7000;
+  background: rgba(8,14,8,.97);
+  display:none; align-items:center; justify-content:center;
+  opacity:0; transition: opacity .35s var(--ease);
+  overflow-y:auto; padding: 72px 0 44px;
+}
+#lightbox.open { display:flex; }
+#lightbox.visible { opacity:1; }
+
+.lb-close {
+  position:absolute; top:24px; right:28px;
+  background:none; border:1px solid rgba(245,239,224,.14); cursor:pointer;
+  font-family:'Montserrat',sans-serif; font-size:9px;
+  font-weight:600; letter-spacing:.28em; text-transform:uppercase;
+  color:rgba(245,239,224,.45); padding:8px 14px;
+  transition: border-color .25s, color .25s;
+}
+.lb-close:hover { border-color:var(--gold); color:var(--cream); }
+
+.lb-nav {
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(14,26,13,.55); border:1px solid rgba(245,239,224,.1);
+  color:rgba(245,239,224,.45); cursor:pointer;
+  padding:18px 20px; font-size:18px;
+  transition:background .25s, color .25s, border-color .25s;
+}
+.lb-nav:hover { background:rgba(200,168,75,.18); color:var(--cream); border-color:var(--gold); }
+.lb-prev { left:24px; }
+.lb-next { right:24px; }
+
+.lb-body {
+  display:flex; flex-direction:column; align-items:center;
+  max-width:92vw; width:100%;
+}
+#lb-img {
+  max-width:88vw; max-height:62vh;
+  object-fit:contain; display:block;
+  transition: opacity .35s;
+}
+.lb-meta {
+  width:100%; max-width:88vw;
+  display:flex; justify-content:space-between; align-items:flex-end;
+  flex-wrap:wrap; gap:12px; margin-top:18px;
+}
+.lb-meta-left {}
+#lb-tag {
+  font-family:'Montserrat',sans-serif; font-size:8px;
+  font-weight:600; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:5px;
+}
+#lb-title {
+  font-family:'EB Garamond',serif; font-size:22px;
+  font-style:italic; font-weight:300; color:var(--cream);
+}
+.lb-meta-right {
+  display:flex; flex-direction:column; align-items:flex-end; gap:6px;
+}
+#lb-counter {
+  font-family:'Space Mono',monospace; font-size:9px;
+  letter-spacing:.15em; color:rgba(245,239,224,.3);
+}
+#lb-desc {
+  font-family:'EB Garamond',serif; font-style:italic;
+  font-size:15px; color:rgba(245,239,224,.45);
+  line-height:1.6; margin-top:6px; max-width:560px;
+}
+#lb-enquire {
+  font-family:'Montserrat',sans-serif; font-size:9px;
+  font-weight:600; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); background:none; border:1px solid rgba(200,168,75,.35);
+  padding:9px 18px; cursor:pointer;
+  transition:background .25s, color .25s, border-color .25s;
+}
+#lb-enquire:hover { background:var(--gold); color:var(--deep); border-color:var(--gold); }
+.lb-hint {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  font-family:'Montserrat',sans-serif; font-size:8px;
+  letter-spacing:.2em; text-transform:uppercase; color:rgba(245,239,224,.15);
+  white-space:nowrap;
+}
+
+/* ═══════════════════════════
+   HOME — HERO
+═══════════════════════════ */
+.hero {
+  min-height: 100vh; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+.hero-bg {
+  position:absolute; inset:-8%;
+  background: linear-gradient(to bottom, rgba(14,26,13,.3) 0%, rgba(14,26,13,.6) 55%, rgba(14,26,13,.97) 100%);
+  will-change:transform;
+}
+.hero-bg-img {
+  position:absolute; inset:0;
+  background: url("images/full/heron.jpg") center 40% / cover no-repeat;
+  animation: kenburns 16s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes kenburns {
+  from { transform: scale(1.07) translate(-1.5%, 1%); }
+  to   { transform: scale(1)    translate(0%,    0%); }
+}
+.hero-body {
+  position:relative; z-index:2;
+  padding: calc(var(--nav-h) + 60px) clamp(20px,6vw,80px) clamp(60px,8vh,96px);
+  max-width:820px;
+}
+.hero-eyebrow {
+  font-family:'Montserrat',sans-serif; font-size:9px;
+  font-weight:600; letter-spacing:.38em; text-transform:uppercase;
+  color:var(--sage); margin-bottom:22px; display:block;
+  opacity:0; animation:fadeUp .8s .3s var(--ease-out) forwards;
+}
+.hero-title {
+  font-family:'EB Garamond',serif;
+  font-size: clamp(52px,9vw,110px);
+  font-weight:300; line-height:.92; letter-spacing:-.01em;
+  color:var(--cream); margin-bottom:28px;
+  opacity:0; animation:fadeUp .9s .5s var(--ease-out) forwards;
+}
+.hero-title em {
+  display:block; color:var(--gold); font-style:italic; font-weight:300;
+}
+.hero-rule {
+  width:0; height:1px; background:var(--gold); opacity:.5;
+  margin-bottom:24px;
+  animation:growW .7s .85s var(--ease-out) forwards;
+}
+@keyframes growW { from{width:0} to{width:44px} }
+.hero-tagline {
+  font-family:'EB Garamond',serif; font-style:italic; font-size:clamp(16px,2vw,22px);
+  color:rgba(245,239,224,.5); margin-bottom:40px; letter-spacing:.05em;
+  opacity:0; animation:fadeUp .8s 1s var(--ease-out) forwards;
+}
+.hero-btns {
+  display:flex; gap:14px; flex-wrap:wrap;
+  opacity:0; animation:fadeUp .8s 1.2s var(--ease-out) forwards;
+}
+.hero-scroll {
+  position:absolute; bottom:clamp(28px,4vh,48px); right:clamp(20px,4vw,56px);
+  z-index:2;
+  font-family:'Space Mono',monospace; font-size:7.5px;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(245,239,224,.2); text-align:right;
+  opacity:0; animation:fadeIn .8s 1.6s forwards;
+}
+.hero-cam-data { line-height:2.1; }
+.hero-cam-mobile { display:none; }
+@media (max-width:600px) {
+  .hero-cam-desktop { display:none; }
+  .hero-cam-mobile  { display:block; }
+}
+
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn {
+  from{opacity:0} to{opacity:1}
+}
+
+/* ═══════════════════════════
+   HOME — STATEMENT
+═══════════════════════════ */
+.statement {
+  padding: clamp(64px,8vw,100px) clamp(20px,5vw,72px);
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,6vw,96px);
+  align-items:center;
+  border-bottom:1px solid rgba(245,239,224,.04);
+}
+.statement-quote {
+  font-family:'EB Garamond',serif; font-style:italic;
+  font-size:clamp(24px,3.2vw,40px); font-weight:300;
+  color:var(--cream); line-height:1.35; letter-spacing:.01em;
+}
+.statement-quote em { color:var(--gold); }
+.statement-body p {
+  font-size:clamp(13px,1.2vw,15px); color:rgba(245,239,224,.6);
+  line-height:1.85; margin-bottom:16px;
+}
+.statement-body p:last-child { margin-bottom:0; }
+
+/* ═══════════════════════════
+   HOME — SELECTED WORK
+═══════════════════════════ */
+.selected { padding: clamp(64px,8vw,100px) clamp(20px,5vw,72px); }
+.selected-header {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:40px; flex-wrap:wrap; gap:16px;
+}
+.view-all {
+  font-family:'Montserrat',sans-serif; font-size:9px;
+  font-weight:600; letter-spacing:.24em; text-transform:uppercase;
+  color:rgba(245,239,224,.35); text-decoration:none;
+  display:flex; align-items:center; gap:10px; transition:color .25s;
+}
+.view-all::after {
+  content:''; width:24px; height:1px;
+  background:currentColor; transition:width .3s var(--ease);
+}
+.view-all:hover { color:var(--gold); }
+.view-all:hover::after { width:44px; }
+
+/* 3-col asymmetric grid */
+.featured-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:300px 300px;
+  gap:3px;
+}
+.feat-card { position:relative; overflow:hidden; cursor:pointer; }
+.feat-card:first-child { grid-row:span 2; }
+.feat-img {
+  width:100%; height:100%;
+  background-size:cover; background-position:center;
+  transition:transform .8s var(--ease);
+}
+.feat-card:hover .feat-img { transform:scale(1.05); }
+.feat-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(14,26,13,.92) 0%, transparent 55%);
+  opacity:0; transition:opacity .35s;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:20px;
+}
+.feat-card:hover .feat-overlay { opacity:1; }
+.feat-tag {
+  font-family:'Montserrat',sans-serif; font-size:7.5px;
+  font-weight:600; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:5px;
+}
+.feat-name {
+  font-family:'EB Garamond',serif; font-size:17px;
+  font-style:italic; color:var(--cream);
+}
+
+/* ═══════════════════════════
+   PORTFOLIO PAGE
+═══════════════════════════ */
+#portfolio { padding-top: var(--nav-h); }
+.port-intro {
+  padding: clamp(56px,7vw,88px) clamp(20px,5vw,72px) clamp(40px,5vw,64px);
+  border-bottom:1px solid rgba(245,239,224,.05);
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,5vw,80px);
+  align-items:end;
+}
+.port-title {
+  font-family:'EB Garamond',serif;
+  font-size:clamp(40px,6vw,72px); font-weight:300;
+  line-height:1; color:var(--cream);
+}
+.port-title em { color:var(--gold); font-style:italic; }
+.port-desc { font-size:clamp(13px,1.2vw,15px); color:rgba(245,239,224,.55); line-height:1.85; }
+.port-desc p + p { margin-top:14px; }
+
+/* Filter tabs */
+.filter-bar {
+  padding: 32px clamp(20px,5vw,72px) 0;
+  display:flex; gap:4px; flex-wrap:wrap;
+  border-bottom:1px solid rgba(245,239,224,.05);
+}
+.filter-btn {
+  font-family:'Montserrat',sans-serif; font-size:9px;
+  font-weight:600; letter-spacing:.24em; text-transform:uppercase;
+  padding:10px 20px; background:none; cursor:pointer;
+  color:rgba(245,239,224,.35); border:none; border-bottom:2px solid transparent;
+  transition:color .25s, border-color .25s;
+}
+.filter-btn:hover { color:var(--warm); }
+.filter-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+/* Portfolio grid */
+.port-grid-wrap { padding: clamp(40px,5vw,64px) clamp(20px,5vw,72px) clamp(64px,8vw,100px); }
+.port-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:3px;
+}
+.grid-item {
+  position:relative; overflow:hidden; cursor:pointer;
+  aspect-ratio:4/3;
+  will-change:transform;
+  transition:transform 0.6s var(--ease);
+}
+.grid-item.tilting {
+  transition:transform 0.08s linear;
+}
+.grid-shine {
+  position:absolute; inset:0; pointer-events:none; z-index:3;
+  opacity:0; transition:opacity 0.3s;
+  background:radial-gradient(circle at var(--sx,50%) var(--sy,50%), rgba(245,239,224,0.09) 0%, transparent 62%);
+}
+.grid-item:hover .grid-shine { opacity:1; }
+.grid-img {
+  width:100%; height:100%;
+  background-size:cover; background-position:center;
+  transition:transform .7s var(--ease);
+}
+.grid-item:hover .grid-img { transform:scale(1.06); }
+.grid-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(14,26,13,.9) 0%, transparent 55%);
+  opacity:0; transition:opacity .3s;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:18px;
+}
+.grid-item:hover .grid-overlay { opacity:1; }
+.g-tag {
+  font-family:'Montserrat',sans-serif; font-size:7.5px;
+  font-weight:600; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:4px;
+}
+.g-title {
+  font-family:'EB Garamond',serif; font-size:16px;
+  font-style:italic; color:var(--cream);
+}
+
+/* Filter hide transition */
+.grid-item.hide {
+  opacity:0; pointer-events:none;
+  transform:scale(.97);
+  transition:opacity .3s, transform .3s;
+}
+
+/* ═══════════════════════════
+   ABOUT PAGE
+═══════════════════════════ */
+#about { padding-top: var(--nav-h); }
+
+.about-hero {
+  padding: clamp(64px,8vw,100px) clamp(20px,6vw,80px) clamp(48px,6vw,72px);
+  position:relative; overflow:hidden;
+  border-bottom:1px solid rgba(245,239,224,.04);
+}
+.about-hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 40%, rgba(61,92,56,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 10% 70%, rgba(200,168,75,.04) 0%, transparent 55%);
+  pointer-events:none;
+}
+.about-hero-inner { position:relative; z-index:1; max-width:680px; }
+.about-hero-title {
+  font-family:'EB Garamond',serif;
+  font-size:clamp(44px,7vw,84px); font-weight:300; line-height:.95;
+  margin-bottom:28px;
+}
+.about-hero-title em { color:var(--gold); font-style:italic; }
+.about-hero-intro {
+  font-family:'EB Garamond',serif; font-style:italic;
+  font-size:clamp(16px,2vw,21px); color:rgba(245,239,224,.5);
+  line-height:1.65; max-width:560px;
+}
+
+/* Portrait + story layout */
+.about-body {
+  display:grid; grid-template-columns:1fr 1.4fr;
+  gap:clamp(48px,6vw,96px);
+  padding: clamp(56px,7vw,88px) clamp(20px,5vw,72px);
+}
+.about-portrait {
+  position:relative;
+}
+.portrait-placeholder {
+  aspect-ratio:3/4; background: var(--forest);
+  border:1px solid rgba(61,92,56,.4);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:16px;
+  position:relative; overflow:hidden;
+}
+.portrait-placeholder::after {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 70%, rgba(61,92,56,.25) 0%, transparent 65%);
+}
+.portrait-monogram {
+  font-family:'EB Garamond',serif; font-size:72px;
+  font-weight:300; font-style:italic; color:var(--gold);
+  opacity:.25; position:relative; z-index:1; line-height:1;
+}
+.portrait-note {
+  font-family:'Montserrat',sans-serif; font-size:8px;
+  font-weight:600; letter-spacing:.28em; text-transform:uppercase;
+  color:rgba(245,239,224,.18); position:relative; z-index:1;
+  text-align:center; padding:0 24px;
+}
+.portrait-caption {
+  margin-top:16px;
+  font-family:'Space Mono',monospace; font-size:8px;
+  letter-spacing:.12em; color:rgba(245,239,224,.2); line-height:1.8;
+}
+
+.about-story h2 {
+  font-family:'EB Garamond',serif; font-size:clamp(26px,3vw,36px);
+  font-weight:300; margin-bottom:28px;
+}
+.about-story h2 em { color:var(--gold); font-style:italic; }
+.about-story p {
+  font-size:clamp(13px,1.2vw,15px); color:rgba(245,239,224,.6);
+  line-height:1.9; margin-bottom:20px;
+}
+.about-story strong { color:var(--cream); font-weight:500; }
+.about-story .pull-quote {
+  border-left:2px solid var(--gold);
+  padding:20px 28px; margin:32px 0;
+  background:rgba(200,168,75,.04);
+  font-family:'EB Garamond',serif; font-style:italic;
+  font-size:clamp(18px,2vw,22px); color:var(--cream);
+  line-height:1.5;
+}
+
+/* Kit section */
+.about-kit {
+  padding: 0 clamp(20px,5vw,72px) clamp(56px,7vw,80px);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+}
+.kit-card {
+  padding:28px 24px; background:rgba(28,43,26,.5);
+  border:1px solid rgba(61,92,56,.3); border-top:2px solid var(--gold);
+}
+.kit-label {
+  font-family:'Montserrat',sans-serif; font-size:8px;
+  font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--sage); margin-bottom:12px;
+}
+.kit-value {
+  font-family:'EB Garamond',serif; font-size:clamp(16px,1.8vw,20px);
+  font-weight:300; color:var(--cream); line-height:1.3;
+}
+.kit-note {
+  font-family:'Space Mono',monospace; font-size:9px;
+  color:rgba(245,239,224,.3); margin-top:8px; line-height:1.7;
+}
+
+/* Philosophy */
+.about-philosophy {
+  padding: clamp(56px,7vw,80px) clamp(20px,5vw,72px);
+  border-top:1px solid rgba(245,239,224,.04);
+}
+.philosophy-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:20px; margin-top:40px;
+}
+.phil-card {
+  padding:32px 28px; border:1px solid rgba(61,92,56,.25);
+  background:rgba(28,43,26,.3);
+}
+.phil-num {
+  font-family:'EB Garamond',serif; font-size:52px;
+  font-weight:300; font-style:italic; color:var(--gold); opacity:.3;
+  line-height:1; margin-bottom:12px;
+}
+.phil-title {
+  font-family:'EB Garamond',serif; font-size:20px;
+  font-weight:400; color:var(--cream); margin-bottom:12px;
+}
+.phil-text {
+  font-size:clamp(12px,1.1vw,14px); color:rgba(245,239,224,.5); line-height:1.8;
+}
+
+/* ═══════════════════════════
+   CONTACT PAGE
+═══════════════════════════ */
+#contact { padding-top: var(--nav-h); }
+.contact-layout {
+  display:grid; grid-template-columns:1fr 1.3fr;
+  min-height:calc(100vh - var(--nav-h));
+}
+.contact-left {
+  padding: clamp(56px,7vw,88px) clamp(20px,4vw,56px);
+  background: var(--forest);
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.contact-title {
+  font-family:'EB Garamond',serif;
+  font-size:clamp(44px,6vw,72px); font-weight:300; line-height:.95;
+  margin-bottom:36px;
+}
+.contact-title em { color:var(--gold); font-style:italic; display:block; }
+.contact-intro {
+  font-size:clamp(13px,1.2vw,15px); color:rgba(245,239,224,.55);
+  line-height:1.85; margin-bottom:40px; max-width:380px;
+}
+.contact-details { display:flex; flex-direction:column; gap:16px; }
+.c-detail { display:flex; flex-direction:column; gap:3px; }
+.c-label {
+  font-family:'Montserrat',sans-serif; font-size:8px;
+  font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--sage);
+}
+.c-val {
+  font-family:'EB Garamond',serif; font-size:16px;
+  color:var(--cream);
+}
+.c-val a { text-decoration:none; transition:color .2s; }
+.c-val a:hover { color:var(--gold); }
+.contact-tagline {
+  font-family:'EB Garamond',serif; font-style:italic;
+  font-size:18px; color:rgba(245,239,224,.2); margin-top:40px;
+}
+
+.contact-right {
+  padding: clamp(56px,7vw,88px) clamp(20px,4vw,56px);
+}
+.contact-form-title {
+  font-family:'EB Garamond',serif; font-size:clamp(26px,3vw,36px);
+  font-weight:300; color:var(--cream); margin-bottom:36px;
+}
+.contact-form-title em { color:var(--gold); font-style:italic; }
+
+.form-group { margin-bottom:24px; }
+.form-group label {
+  display:block; font-family:'Montserrat',sans-serif;
+  font-size:8px; font-weight:600; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--sage); margin-bottom:8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%; background:rgba(28,43,26,.5);
+  border:1px solid rgba(61,92,56,.4); border-radius:0;
+  color:var(--cream); font-family:'Montserrat',sans-serif;
+  font-size:13px; font-weight:300; padding:12px 14px;
+  outline:none; transition:border-color .25s;
+  -webkit-appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color:var(--gold); }
+.form-group textarea { height:120px; resize:vertical; }
+.form-group select option { background:var(--forest); }
+.form-note {
+  font-family:'Montserrat',sans-serif; font-size:9px;
+  color:rgba(245,239,224,.25); margin-top:8px; line-height:1.6;
+}
+.form-success {
+  display:none; text-align:center; padding:32px 0;
+}
+.form-success p {
+  font-family:'EB Garamond',serif; font-style:italic;
+  font-size:22px; color:var(--cream);
+}
+.form-success small {
+  display:block; margin-top:8px;
+  font-family:'Montserrat',sans-serif; font-size:10px;
+  letter-spacing:.2em; color:var(--sage); text-transform:uppercase;
+}
+
+/* ═══════════════════════════
+   MOBILE
+═══════════════════════════ */
+@media (max-width:900px) {
+  .nav-links { display:none; }
+  #nav-toggle { display:flex; }
+
+  .statement { grid-template-columns:1fr; gap:32px; }
+  .featured-grid {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:220px 220px 220px;
+  }
+  .feat-card:first-child { grid-row:span 1; grid-column:span 2; }
+
+  .port-intro { grid-template-columns:1fr; gap:24px; }
+  .port-grid { grid-template-columns:repeat(2,1fr); }
+
+  .about-body { grid-template-columns:1fr; }
+  .about-portrait { max-width:300px; }
+  .about-kit { grid-template-columns:1fr 1fr; }
+  .philosophy-grid { grid-template-columns:1fr; }
+
+  .contact-layout { grid-template-columns:1fr; }
+  .contact-left { padding-bottom:40px; }
+}
+
+@media (max-width:600px) {
+  .featured-grid {
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+  }
+  .feat-card:first-child { grid-column:span 1; }
+  .feat-card { aspect-ratio:4/3; }
+  .feat-img { position:absolute; inset:0; width:100%; height:100%; }
+  .feat-card { position:relative; }
+
+  .port-grid { grid-template-columns:repeat(2,1fr); }
+  .about-kit { grid-template-columns:1fr; }
+
+  .lb-prev { left:8px; }
+  .lb-next { right:8px; }
+  #lb-img { max-width:96vw; max-height:55vh; }
+  .lb-meta { max-width:96vw; }
+
+  .hero-bg-img {
+    background-image: url("images/full/bluetitreeds.jpg");
+    background-size: auto 160%; background-position: 65% 85%;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══ TRANSITION OVERLAY ══ -->
+<div id="page-overlay"></div>
+
+<!-- ══ EXIF TOOLTIP ══ -->
+<div id="exif-tip" aria-hidden="true">
+  <div class="et-species" id="et-species"></div>
+  <div class="et-row"><span class="et-key">Location</span><span class="et-val" id="et-loc"></span></div>
+  <div class="et-row"><span class="et-key">Time</span><span class="et-val" id="et-time"></span></div>
+  <div class="et-settings" id="et-settings"></div>
+</div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div id="lightbox" role="dialog" aria-label="Image viewer">
+  <button class="lb-close" onclick="closeLb()">Close ✕</button>
+  <button class="lb-nav lb-prev" onclick="lbStep(-1)" aria-label="Previous">&#8592;</button>
+  <div class="lb-body">
+    <img id="lb-img" src="" alt="" />
+    <div class="lb-meta">
+      <div class="lb-meta-left">
+        <div id="lb-tag"></div>
+        <div id="lb-title"></div>
+        <div id="lb-desc"></div>
+      </div>
+      <div class="lb-meta-right">
+        <div id="lb-counter"></div>
+        <button id="lb-enquire" onclick="enquireFromLb()">Enquire About This Print →</button>
+      </div>
+    </div>
+  </div>
+  <button class="lb-nav lb-next" onclick="lbStep(1)" aria-label="Next">&#8594;</button>
+  <div class="lb-hint">← → to navigate &nbsp;·&nbsp; Esc to close</div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" class="nav-brand" onclick="go('home',event)">
+    <span class="nav-brand-name">Shayan Zadeh</span>
+    <span class="nav-brand-sub">Photography</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="go('portfolio',event)" data-page="portfolio">Portfolio</a></li>
+    <li><a href="#" onclick="go('about',event)" data-page="about">About</a></li>
+    <li><a href="#" onclick="go('contact',event)" data-page="contact">Contact</a></li>
+  </ul>
+  <button id="nav-toggle" aria-label="Menu" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile drawer -->
+<div id="nav-drawer">
+  <ul>
+    <li><a href="#" onclick="go('portfolio',event);closeNav()">Portfolio</a></li>
+    <li><a href="#" onclick="go('about',event);closeNav()">About</a></li>
+    <li><a href="#" onclick="go('contact',event);closeNav()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════
+     HOME
+══════════════════════════════ -->
+<div id="home" class="page active">
+
+  <section class="hero">
+    <div class="hero-bg" id="parallax-bg"><div class="hero-bg-img"></div></div>
+    <div class="hero-body">
+      <span class="hero-eyebrow">Surrey Hills · South East England</span>
+      <h1 class="hero-title">
+        Shayan Zadeh
+        <em>Photography</em>
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-tagline">Still. Wild. True.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-solid" onclick="go('portfolio',event)">View Portfolio</a>
+        <a href="#" class="btn btn-outline" onclick="go('about',event)">About the Work</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-cam-data hero-cam-desktop">
+        Grey Heron · Still<br>
+        Blanchman's Farm · f/6.3 · 1/2500s · ISO 5000 · 600mm
+      </div>
+      <div class="hero-cam-data hero-cam-mobile">
+        Blue Tit · Before I Knew What I Was Doing<br>
+        Beddington Park · f/6.3 · 1/1000s · ISO 1600 · 600mm
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="statement-quote reveal">
+      "The best wildlife photography happens when you stop chasing the shot and start <em>paying attention.</em>"
+    </div>
+    <div class="statement-body reveal rd2">
+      <p>Every image on this site was made in the Surrey Hills AONB and surrounding countryside — a landscape that rewards patience. Red Kites overhead, herons motionless in reed beds, deer in ancient woodland. Most people walk past all of it.</p>
+      <p>I stop. I wait. I come back.</p>
+      <a href="#" class="btn btn-outline" onclick="go('about',event)" style="margin-top:8px;font-size:8.5px;">About the Work</a>
+    </div>
+  </section>
+
+  <section class="selected">
+    <div class="selected-header reveal">
+      <div>
+        <span class="eyebrow">Selected Work</span>
+        <h2 class="section-title">Recent<br><em>Images</em></h2>
+      </div>
+      <a href="#" class="view-all" onclick="go('portfolio',event)">Full Portfolio</a>
+    </div>
+
+    <div class="featured-grid reveal rd1">
+      <div class="feat-card photo-reveal" onclick="openLb(0)">
+        <div class="feat-img" style="background-image:url('images/thumb/kite.jpg')"></div>
+        <div class="feat-overlay">
+          <div class="feat-tag">Behaviour · Red Kite</div>
+          <div class="feat-name">The Moment It Looked Back</div>
+        </div>
+      </div>
+      <div class="feat-card photo-reveal rd1" onclick="openLb(1)">
+        <div class="feat-img" style="background-image:url('images/thumb/robinblossom.jpg')"></div>
+        <div class="feat-overlay">
+          <div class="feat-tag">Portraits · Robin</div>
+          <div class="feat-name">Already Home</div>
+        </div>
+      </div>
+      <div class="feat-card photo-reveal rd2" onclick="openLb(2)">
+        <div class="feat-img" style="background-image:url('images/thumb/deer.jpg')"></div>
+        <div class="feat-overlay">
+          <div class="feat-tag">Wildlife · Deer</div>
+          <div class="feat-name">Ghost</div>
+        </div>
+      </div>
+      <div class="feat-card photo-reveal rd2" onclick="openLb(3)">
+        <div class="feat-img" style="background-image:url('images/thumb/heron.jpg')"></div>
+        <div class="feat-overlay">
+          <div class="feat-tag">Portraits · Grey Heron</div>
+          <div class="feat-name">Still</div>
+        </div>
+      </div>
+      <div class="feat-card photo-reveal rd3" onclick="openLb(4)">
+        <div class="feat-img" style="background-image:url('images/thumb/goose.jpg')"></div>
+        <div class="feat-overlay">
+          <div class="feat-tag">Behaviour · Egyptian Goose</div>
+          <div class="feat-name">The Uninvited Guest</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">Shayan Zadeh Photography</div>
+    <div class="footer-mid">Still · Wild · True</div>
+    <div class="footer-copy">© 2026 ShayánZadehPhotography.com</div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════
+     PORTFOLIO
+══════════════════════════════ -->
+<div id="portfolio" class="page">
+
+  <div class="port-intro">
+    <h1 class="port-title reveal">The<br><em>Portfolio</em></h1>
+    <div class="port-desc reveal rd2">
+      <p>Every image here was shot in the Surrey Hills and surrounding countryside on a Canon 7D Mark II with a Sigma 150–600mm Contemporary lens. Click any image to view it full size and enquire about a print.</p>
+      <p>The portfolio covers birds in flight and at rest, and mammals in their natural habitat — from red kites over the Surrey Hills to deer in ancient woodland.</p>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterGrid('all',this)">All</button>
+    <button class="filter-btn" onclick="filterGrid('birds',this)">Birds</button>
+    <button class="filter-btn" onclick="filterGrid('mammals',this)">Mammals</button>
+  </div>
+
+  <div class="port-grid-wrap">
+    <div class="port-grid" id="port-grid">
+
+      <div class="grid-item photo-reveal" data-cat="birds" onclick="openLb(5)">
+        <div class="grid-img" style="background-image:url('images/thumb/kite.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Behaviour · Red Kite</div><div class="g-title">The Moment It Looked Back</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd1" data-cat="birds" onclick="openLb(6)">
+        <div class="grid-img" style="background-image:url('images/thumb/heron.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Grey Heron</div><div class="g-title">Still</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd2" data-cat="mammals" onclick="openLb(7)">
+        <div class="grid-img" style="background-image:url('images/thumb/deer.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Wildlife · Deer</div><div class="g-title">Ghost</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd3" data-cat="birds" onclick="openLb(8)">
+        <div class="grid-img" style="background-image:url('images/thumb/parakeet.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Parakeet</div><div class="g-title">Wrong Continent, Right Tree</div></div>
+      </div>
+      <div class="grid-item photo-reveal" data-cat="birds" onclick="openLb(9)">
+        <div class="grid-img" style="background-image:url('images/thumb/duck.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · B&W</div><div class="g-title">One White Eye</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd1" data-cat="birds" onclick="openLb(10)">
+        <div class="grid-img" style="background-image:url('images/thumb/bluetit.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Behaviour · Blue Tit</div><div class="g-title">Found Light</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd2" data-cat="birds" onclick="openLb(11)">
+        <div class="grid-img" style="background-image:url('images/thumb/coot.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Behaviour · B&W</div><div class="g-title">Barely Touching</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd3" data-cat="birds" onclick="openLb(12)">
+        <div class="grid-img" style="background-image:url('images/thumb/goose.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Behaviour · Egyptian Goose</div><div class="g-title">The Uninvited Guest</div></div>
+      </div>
+      <div class="grid-item photo-reveal" data-cat="birds" onclick="openLb(13)">
+        <div class="grid-img" style="background-image:url('images/thumb/robin.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Robin</div><div class="g-title">Can I Help You?</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd1" data-cat="birds" onclick="openLb(14)">
+        <div class="grid-img" style="background-image:url('images/thumb/egret.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Behaviour · Little Egret</div><div class="g-title">Low and Fast</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd2" data-cat="birds" onclick="openLb(15)">
+        <div class="grid-img" style="background-image:url('images/thumb/robinblossom.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Robin</div><div class="g-title">Already Home</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd3" data-cat="birds" onclick="openLb(16)">
+        <div class="grid-img" style="background-image:url('images/thumb/sparrow.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Sparrow</div><div class="g-title">Overlooked</div></div>
+      </div>
+      <div class="grid-item photo-reveal" data-cat="birds" onclick="openLb(17)">
+        <div class="grid-img" style="background-image:url('images/thumb/heronpond.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Grey Heron</div><div class="g-title">Veteran</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd1" data-cat="birds" onclick="openLb(18)">
+        <div class="grid-img" style="background-image:url('images/thumb/swan.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Landscape · Swan</div><div class="g-title">White on White</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd2" data-cat="mammals" onclick="openLb(19)">
+        <div class="grid-img" style="background-image:url('images/thumb/roedeer.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Wildlife · Roe Deer</div><div class="g-title">Watching You Watch Me</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd3" data-cat="birds" onclick="openLb(20)">
+        <div class="grid-img" style="background-image:url('images/thumb/gull.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Behaviour · Gull</div><div class="g-title">Just the Gull</div></div>
+      </div>
+      <div class="grid-item photo-reveal" data-cat="mammals" onclick="openLb(21)">
+        <div class="grid-img" style="background-image:url('images/thumb/squirrel.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Wildlife · Squirrel</div><div class="g-title">Neighbourhood Watch</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd1" data-cat="birds" onclick="openLb(22)">
+        <div class="grid-img" style="background-image:url('images/thumb/kitewing.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Behaviour · Red Kite</div><div class="g-title">The Span</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd2" data-cat="birds" onclick="openLb(23)">
+        <div class="grid-img" style="background-image:url('images/thumb/robinbranch.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Robin</div><div class="g-title">Robin Singing on Branch</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd3" data-cat="birds" onclick="openLb(24)">
+        <div class="grid-img" style="background-image:url('images/thumb/wagtail.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Grey Wagtail</div><div class="g-title">Surrey Gold</div></div>
+      </div>
+      <div class="grid-item photo-reveal" data-cat="birds" onclick="openLb(25)">
+        <div class="grid-img" style="background-image:url('images/thumb/cootreeds.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Coot</div><div class="g-title">The Quiet One</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd1" data-cat="birds" onclick="openLb(26)">
+        <div class="grid-img" style="background-image:url('images/thumb/bluetitreeds.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Blue Tit</div><div class="g-title">Before I Knew What I Was Doing</div></div>
+      </div>
+      <div class="grid-item photo-reveal rd2" data-cat="birds" onclick="openLb(27)">
+        <div class="grid-img" style="background-image:url('images/thumb/robinstump.jpg')"></div>
+        <div class="grid-overlay"><div class="g-tag">Portraits · Robin</div><div class="g-title">After Rain</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Shayan Zadeh Photography</div>
+    <div class="footer-mid">Still · Wild · True</div>
+    <div class="footer-copy">© 2026 ShayánZadehPhotography.com</div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════
+     ABOUT
+══════════════════════════════ -->
+<div id="about" class="page">
+
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <span class="eyebrow reveal">The Photographer</span>
+      <h1 class="about-hero-title reveal rd1">
+        The Eye<br>Behind<br><em>the Lens</em>
+      </h1>
+      <p class="about-hero-intro reveal rd2">
+        "I believe the best wildlife photography happens when you stop chasing the shot and start paying attention."
+      </p>
+    </div>
+  </div>
+
+  <div class="about-body">
+    <div class="about-portrait reveal">
+      <div class="portrait-placeholder">
+        <div class="portrait-monogram">SZ</div>
+        <div class="portrait-note">Add portrait photograph here</div>
+      </div>
+      <div class="portrait-caption">
+        Shayan Zadeh<br>
+        Warlingham, Surrey Hills<br>
+        South East England
+      </div>
+    </div>
+
+    <div class="about-story">
+      <h2 class="reveal">About <em>the Work</em></h2>
+      <p class="reveal rd1">I'm Shayan Zadeh, a photographer based in the Surrey Hills. The work you see here was made within the Surrey Hills AONB and surrounding countryside, on a Canon 7D Mark II and a Sigma 150–600mm Contemporary lens.</p>
+      <p class="reveal rd2">Most of what I photograph is the natural world: birds in flight, deer in woodland, the light on water at six in the morning. Occasionally something else entirely — an aircraft crossing a moon, a figure dissolving into fog. These departures interest me precisely because they don't fit.</p>
+      <p class="reveal rd3">The Surrey Hills AONB is extraordinary habitat. Red Kites overhead, herons motionless in reed beds, parakeets clinging headfirst to ancient bark. Most people walk past all of it without stopping.</p>
+      <div class="pull-quote reveal">
+        "The camera records what's already there. The photographer's job is to find the right place to stand and then wait long enough for the world to deliver."
+      </div>
+      <p class="reveal">Prints are available — enquire directly for any image, including work not shown here. Licensing enquiries are welcome.</p>
+    </div>
+  </div>
+
+  <div class="about-kit">
+    <div class="kit-card reveal">
+      <div class="kit-label">Camera Body</div>
+      <div class="kit-value">Canon 7D<br>Mark II</div>
+      <div class="kit-note">Released 2014.<br>Still going strong.</div>
+    </div>
+    <div class="kit-card reveal rd1">
+      <div class="kit-label">Primary Lens</div>
+      <div class="kit-value">Sigma 150–600mm<br><em style="color:var(--sage);font-family:'EB Garamond',serif;font-size:15px;">Contemporary</em></div>
+    </div>
+    <div class="kit-card reveal rd2">
+      <div class="kit-label">Territory</div>
+      <div class="kit-value" style="font-size:16px;line-height:1.5;">Surrey Hills AONB</div>
+      <div class="kit-note">Farthing Downs · Happy Valley<br>Blanchman's Farm · Marden Park<br>Hutchinson's Bank</div>
+    </div>
+  </div>
+
+  <div class="about-philosophy">
+    <span class="eyebrow reveal">Philosophy</span>
+    <div class="philosophy-grid">
+      <div class="phil-card reveal">
+        <div class="phil-num">01</div>
+        <div class="phil-title">Light First</div>
+        <div class="phil-text">Every image begins with light, not the subject. Find where the light is extraordinary and wait for the world to walk into it.</div>
+      </div>
+      <div class="phil-card reveal rd2">
+        <div class="phil-num">02</div>
+        <div class="phil-title">Patience as Technique</div>
+        <div class="phil-text">Stillness is a technical skill, not a personality trait. The photographers who move least, see most.</div>
+      </div>
+      <div class="phil-card reveal rd3">
+        <div class="phil-num">03</div>
+        <div class="phil-title">The Unusual Moment</div>
+        <div class="phil-text">The standard three-quarter profile fills 90% of wildlife photography. The headfirst parakeet, the heron half-dissolved in reeds — these are worth waiting for.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Shayan Zadeh Photography</div>
+    <div class="footer-mid">Still · Wild · True</div>
+    <div class="footer-copy">© 2026 ShayánZadehPhotography.com</div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════
+     CONTACT
+══════════════════════════════ -->
+<div id="contact" class="page">
+
+  <div class="contact-layout">
+    <div class="contact-left">
+      <div>
+        <span class="eyebrow reveal">Get in touch</span>
+        <h1 class="contact-title reveal rd1">Let's<br><em>Talk</em></h1>
+        <p class="contact-intro reveal rd2">For print enquiries, image licensing, workshop bookings, or press — use the form or reach out directly. All messages are answered personally.</p>
+        <div class="contact-details reveal rd3">
+          <div class="c-detail">
+            <span class="c-label">Email</span>
+            <span class="c-val"><a href="mailto:hello@shayanzadehphotography.com">hello@shayanzadehphotography.com</a></span>
+          </div>
+          <div class="c-detail">
+            <span class="c-label">Location</span>
+            <span class="c-val">Warlingham, Surrey Hills</span>
+          </div>
+          <div class="c-detail">
+            <span class="c-label">Instagram</span>
+            <span class="c-val"><a href="#">@ShayánZadehPhoto</a></span>
+          </div>
+          <div class="c-detail">
+            <span class="c-label">Facebook</span>
+            <span class="c-val"><a href="#">Shayan Zadeh Photography</a></span>
+          </div>
+          <div class="c-detail">
+            <span class="c-label">Response time</span>
+            <span class="c-val">Within 48 hours</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-tagline reveal">"Still. Wild. True."</div>
+    </div>
+
+    <div class="contact-right">
+      <h2 class="contact-form-title reveal">Send a <em>Message</em></h2>
+      <form id="contact-form" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="f-name" required placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="f-email" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Enquiry Type</label>
+          <select id="f-type">
+            <option value="general">General Enquiry</option>
+            <option value="print">Print Purchase</option>
+            <option value="licensing">Image Licensing</option>
+            <option value="press">Press &amp; Editorial</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="f-msg" required placeholder="Tell me about your enquiry…"></textarea>
+        </div>
+        <p class="form-note">For print enquiries, please mention the image title and your preferred size. All prints are produced from original RAW files on museum-quality archival paper.</p>
+        <button type="submit" class="btn btn-solid" style="margin-top:8px;">Send Message</button>
+      </form>
+      <div class="form-success" id="form-success">
+        <p>Message received.</p>
+        <small>I'll be in touch within 48 hours.</small>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════
+   IMAGE DATA
+═══════════════════════════ */
+const IMAGES = [
+  // Home featured (indices 0–4)
+  { title:'The Moment It Looked Back',        tag:'Behaviour · Red Kite',       full:'images/full/kite.jpg',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', exif:'f/6.3 · 1/2000s · ISO 320 · 600mm',  desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
+  { title:'Already Home',                     tag:'Portraits · Robin',           full:'images/full/robinblossom.jpg',species:'European Robin',      loc:'Marden Park',          time:'17:19', exif:'f/6.3 · 1/60s · ISO 2000 · 600mm',   desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
+  { title:'Ghost',                            tag:'Wildlife · Deer',             full:'images/full/deer.jpg',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', exif:'f/6.3 · 1/500s · ISO 5000 · 600mm',  desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
+  { title:'Still',                            tag:'Portraits · Grey Heron',      full:'images/full/heron.jpg',       species:'Grey Heron',          loc:"Blanchman's Farm",     time:'13:05', exif:'f/6.3 · 1/2500s · ISO 5000 · 600mm', desc:"The heron had spotted me and retreated into cover. I got down low and waited for it to peek back out." },
+  { title:'The Uninvited Guest',              tag:'Behaviour · Egyptian Goose',  full:'images/full/goose.jpg',       species:'Egyptian Goose',      loc:'Sevenoaks NR',         time:'08:18', exif:'f/9.0 · 1/2000s · ISO 1600 · 840mm', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
+  // Portfolio grid (indices 5+)
+  { title:'The Moment It Looked Back',        tag:'Behaviour · Red Kite',       full:'images/full/kite.jpg',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', exif:'f/6.3 · 1/2000s · ISO 320 · 600mm',  desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
+  { title:'Still',                            tag:'Portraits · Grey Heron',      full:'images/full/heron.jpg',       species:'Grey Heron',          loc:"Blanchman's Farm",     time:'13:05', exif:'f/6.3 · 1/2500s · ISO 5000 · 600mm', desc:"The heron had spotted me and retreated into cover. I got down low and waited for it to peek back out." },
+  { title:'Ghost',                            tag:'Wildlife · Deer',             full:'images/full/deer.jpg',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', exif:'f/6.3 · 1/500s · ISO 5000 · 600mm',  desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
+  { title:'Wrong Continent, Right Tree',      tag:'Portraits · Parakeet',        full:'images/full/parakeet.jpg',    species:'Ring-necked Parakeet',loc:'Happy Valley',         time:'10:10', exif:'f/6.3 · 1/2000s · ISO 6400 · 435mm', desc:"It was hanging upside down because it had been shouting at another parakeet below." },
+  { title:'One White Eye',                    tag:'Portraits · B&W',             full:'images/full/duck.jpg',        species:'Tufted Duck',         loc:"Hutchinson's Bank",    time:'08:26', exif:'f/11.0 · 1/1250s · ISO 6400 · 840mm', desc:"I have a soft spot for this duck. The rain hitting the water made the shot — I almost didn't notice it at first." },
+  { title:'Found Light',                      tag:'Behaviour · Blue Tit',        full:'images/full/bluetit.jpg',     species:'Blue Tit',            loc:"Blanchman's Farm",     time:'09:14', exif:'f/6.3 · 1/1000s · ISO 2500 · 600mm', desc:"The sun had just come up. I waited among busy bird activity for something to move into the light." },
+  { title:'Barely Touching',                  tag:'Behaviour · B&W',             full:'images/full/coot.jpg',        species:'Eurasian Coot',       loc:"Blanchman's Farm",     time:'10:22', exif:'f/6.3 · 1/2000s · ISO 1000 · 226mm', desc:"A reaction shot I wasn't quite ready for — hence why it isn't completely sharp. The bird had other plans." },
+  { title:'The Uninvited Guest',              tag:'Behaviour · Egyptian Goose',  full:'images/full/goose.jpg',       species:'Egyptian Goose',      loc:'Sevenoaks NR',         time:'08:18', exif:'f/9.0 · 1/2000s · ISO 1600 · 840mm', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
+  { title:'Can I Help You?',                  tag:'Portraits · Robin',           full:'images/full/robin.jpg',       species:'European Robin',      loc:'Marden Park',          time:'09:18', exif:'f/6.3 · 1/1000s · ISO 800 · 600mm',  desc:"I had sat down to wait when this robin came over to greet me, then tilted its head sideways as if to ask whether I needed any help." },
+  { title:'Low and Fast',                     tag:'Behaviour · Little Egret',    full:'images/full/egret.jpg',       species:'Little Egret',        loc:"Blanchman's Farm",     time:'07:38', exif:'f/6.3 · 1/2500s · ISO 1000 · 600mm', desc:"Shot as the sun was coming up. I watched the bird for a while before it finally gave me the right background." },
+  { title:'Already Home',                     tag:'Portraits · Robin',           full:'images/full/robinblossom.jpg',species:'European Robin',      loc:'Marden Park',          time:'17:19', exif:'f/6.3 · 1/60s · ISO 2000 · 600mm',   desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
+  { title:'Overlooked',                       tag:'Portraits · Sparrow',         full:'images/full/sparrow.jpg',     species:'House Sparrow',       loc:"Neighbour's garden",   time:'12:25', exif:'f/6.3 · 1/1250s · ISO 1000 · 600mm', desc:"Taken in my neighbour's garden. The bird had just bathed on a cold winter day and was sitting in the sun, warming itself up." },
+  { title:'Veteran',                          tag:'Portraits · Grey Heron',      full:'images/full/heronpond.jpg',   species:'Grey Heron',          loc:"Blanchman's Farm",     time:'12:45', exif:'f/6.3 · 1/400s · ISO 500 · 600mm',   desc:"The same heron from the grass shot. After staying low and waiting, it finally came back out." },
+  { title:'White on White',                   tag:'Landscape · Swan',            full:'images/full/swan.jpg',        species:'Mute Swan',           loc:'Surrey Hills AONB',    time:'05:50', exif:'f/6.3 · 1/500s · ISO 800 · 600mm',   desc:"Probably the first photo I took, looked at, and smiled. A cold and misty morning — totally worth it." },
+  { title:'Watching You Watch Me',            tag:'Wildlife · Roe Deer',         full:'images/full/roedeer.jpg',     species:'Roe Deer',            loc:'Coulsdon Common',      time:'13:29', exif:'f/5.6 · 1/640s · ISO 6400 · 313mm',  desc:"Walking toward loud birdsong when the smallest movement caught the corner of my eye. I turned and came eye to eye with the deer." },
+  { title:'Just the Gull',                    tag:'Behaviour · Gull',            full:'images/full/gull.jpg',        species:'Herring Gull',        loc:'Beddington Farmlands', time:'12:43', exif:'f/6.3 · 1/2000s · ISO 2500 · 361mm', desc:"A quiet afternoon at Beddington Farmlands. The white bird against the yellow reeds in the background caught my eye." },
+  { title:'Neighbourhood Watch',              tag:'Wildlife · Squirrel',         full:'images/full/squirrel.jpg',    species:'Grey Squirrel',       loc:'Happy Valley',         time:'13:05', exif:'f/6.3 · 1/1250s · ISO 6400 · 600mm', desc:"Pure luck — I was following a blackbird when the squirrel's movement against the bright background caught my eye instead." },
+  { title:'The Span',                         tag:'Behaviour · Red Kite',        full:'images/full/kitewing.jpg',    species:'Red Kite',            loc:"Farthing Downs",       time:'10:24', exif:'f/6.3 · 1/1600s · ISO 250 · 600mm',  desc:"Another shot through the office skylight. Very lucky." },
+  { title:'Robin Singing on Branch',          tag:'Portraits · Robin',           full:'images/full/robinbranch.jpg', species:'European Robin',      loc:"Blanchman's Farm",     time:'09:20', exif:'f/6.3 · 1/1000s · ISO 1000 · 600mm', desc:"The same morning as the Blue Tit shot at Blanchman's — the hedgerows were busy and this robin was making sure everyone knew it." },
+  { title:'Surrey Gold',                      tag:'Portraits · Grey Wagtail',    full:'images/full/wagtail.jpg',     species:'Grey Wagtail',        loc:'Beddington Park',      time:'10:48', exif:'f/8.0 · 1/1000s · ISO 6400 · 600mm', desc:"I'd gone to Beddington Park hoping to find a Kingfisher along the stream. Found a Grey Wagtail instead. Sometimes the consolation prize is better." },
+  { title:'The Quiet One',                    tag:'Portraits · Coot',            full:'images/full/cootreeds.jpg',   species:'Eurasian Coot',       loc:'Surrey Hills',         time:'10:42', exif:'f/6.3 · 1/1000s · ISO 2500 · 211mm', desc:"I really like the sense of isolation from this one — the bird completely hidden away in its own small world amongst the reeds." },
+  { title:'Before I Knew What I Was Doing',   tag:'Portraits · Blue Tit',        full:'images/full/bluetitreeds.jpg',species:'Blue Tit',            loc:'Beddington Park',      time:'10:22', exif:'f/6.3 · 1/1000s · ISO 1600 · 600mm', desc:"Another unfruitful Kingfisher trip that turned into something else entirely. This is my favourite photograph — the first time I felt like an image told a story rather than just documented a bird." },
+  { title:'After Rain',                       tag:'Portraits · Robin',           full:'images/full/robinstump.jpg',  species:'European Robin',      loc:'Knole Park, Kent',     time:'10:27', exif:'f/6.3 · 1/1250s · ISO 6400 · 600mm', desc:"Same trip to Knole Park as the White Deer. The sun had just come up and I'd been sitting in the cold waiting for small birds to come and take a seat." },
+];
+
+/* ═══════════════════════════
+   NAVIGATION
+═══════════════════════════ */
+let currentPage = 'home';
+const overlay = document.getElementById('page-overlay');
+
+function go(pageId, e) {
+  if (e) e.preventDefault();
+  closeNav();
+  if (pageId === currentPage) return;
+  overlay.classList.add('active');
+  setTimeout(() => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    currentPage = pageId;
+    window.scrollTo(0,0);
+    updateNavActive(pageId);
+    initReveal();
+    bindParallax();
+    bindExif();
+    overlay.classList.remove('active');
+  }, 380);
+}
+
+function updateNavActive(id) {
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === id);
+  });
+}
+
+/* Scroll → nav background */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive:true });
+
+/* Hero parallax on scroll */
+const pBg = document.getElementById('parallax-bg');
+window.addEventListener('scroll', () => {
+  if (pBg) pBg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+}, { passive:true });
+
+/* ═══════════════════════════
+   MOBILE NAV
+═══════════════════════════ */
+let navOpen = false;
+const toggle = document.getElementById('nav-toggle');
+const drawer = document.getElementById('nav-drawer');
+
+function toggleNav() {
+  navOpen = !navOpen;
+  toggle.classList.toggle('open', navOpen);
+  if (navOpen) {
+    drawer.style.display = 'block';
+    requestAnimationFrame(() => drawer.classList.add('open'));
+  } else {
+    closeNav();
+  }
+}
+function closeNav() {
+  navOpen = false;
+  toggle.classList.remove('open');
+  drawer.classList.remove('open');
+  setTimeout(() => { if (!navOpen) drawer.style.display = 'none'; }, 300);
+}
+
+/* ═══════════════════════════
+   SCROLL REVEAL (darkroom for photos)
+═══════════════════════════ */
+function initReveal() {
+  const els = document.querySelectorAll('.page.active .reveal, .page.active .photo-reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold:0.08, rootMargin:'0px 0px -32px 0px' });
+  els.forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', initReveal);
+
+/* ═══════════════════════════
+   PHOTO PARALLAX (hover depth)
+═══════════════════════════ */
+function bindParallax() {
+  const maps = [
+    ['.feat-card',  '.feat-img'],
+    ['.grid-item',  '.grid-img'],
+  ];
+  maps.forEach(([cardSel, imgSel]) => {
+    document.querySelectorAll(cardSel).forEach(card => {
+      const img = card.querySelector(imgSel);
+      if (!img) return;
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        img.style.transition = 'transform .07s linear';
+        img.style.transform  = `scale(1.07) translate(${x*-16}px,${y*-16}px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        img.style.transition = '';
+        img.style.transform  = '';
+      });
+    });
+  });
+}
+bindParallax();
+
+/* ═══════════════════════════
+   CARD TILT (3D perspective)
+═══════════════════════════ */
+function initTilt() {
+  if (window.matchMedia('(hover:none)').matches) return; // skip touch devices
+  document.querySelectorAll('.grid-item').forEach(card => {
+    const shine = document.createElement('div');
+    shine.className = 'grid-shine';
+    card.appendChild(shine);
+    card.addEventListener('mouseenter', () => card.classList.add('tilting'));
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - 0.5;
+      const y = (e.clientY - r.top)  / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${(-y*9).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) scale3d(1.02,1.02,1.02)`;
+      shine.style.setProperty('--sx', ((x+0.5)*100).toFixed(1)+'%');
+      shine.style.setProperty('--sy', ((y+0.5)*100).toFixed(1)+'%');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('tilting');
+      card.style.transform = '';
+    });
+  });
+}
+initTilt();
+
+/* ═══════════════════════════
+   ACCESSIBILITY — aria-label on background-image cards
+═══════════════════════════ */
+document.querySelectorAll('.grid-item').forEach(card => {
+  const t = card.querySelector('.g-title');
+  if (t) { card.setAttribute('role','img'); card.setAttribute('aria-label', t.textContent + ' — Shayan Zadeh Photography'); }
+});
+document.querySelectorAll('.feat-card').forEach(card => {
+  const t = card.querySelector('.feat-name');
+  if (t) { card.setAttribute('role','img'); card.setAttribute('aria-label', t.textContent + ' — Shayan Zadeh Photography'); }
+});
+
+/* ═══════════════════════════
+   EXIF TOOLTIP
+═══════════════════════════ */
+const tip      = document.getElementById('exif-tip');
+const etSpec   = document.getElementById('et-species');
+const etLoc    = document.getElementById('et-loc');
+const etTime   = document.getElementById('et-time');
+const etSet    = document.getElementById('et-settings');
+let tipVisible = false;
+
+function bindExif() {
+  document.querySelectorAll('[onclick*="openLb"]').forEach(card => {
+    const m = (card.getAttribute('onclick')||'').match(/openLb\((\d+)\)/);
+    if (!m) return;
+    const img = IMAGES[parseInt(m[1])];
+    if (!img) return;
+    card.addEventListener('mouseenter', e => {
+      etSpec.textContent = img.species;
+      etLoc.textContent  = img.loc;
+      etTime.textContent = img.time;
+      etSet.textContent  = img.exif;
+      positionTip(e.clientX, e.clientY);
+      tip.classList.add('show');
+      tipVisible = true;
+    });
+    card.addEventListener('mousemove', e => { if (tipVisible) positionTip(e.clientX, e.clientY); });
+    card.addEventListener('mouseleave', () => { tip.classList.remove('show'); tipVisible = false; });
+  });
+}
+function positionTip(x, y) {
+  const pad = 18, tw = tip.offsetWidth||220, th = tip.offsetHeight||110;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  tip.style.left = (x + pad + tw > vw ? x - tw - pad : x + pad) + 'px';
+  tip.style.top  = (y + pad + th > vh ? y - th - pad : y + pad) + 'px';
+}
+bindExif();
+
+/* ═══════════════════════════
+   LIGHTBOX
+═══════════════════════════ */
+let lbIdx = 0;
+let lbSet = [];  // which set of images is active (all 25 or subset)
+const lb     = document.getElementById('lightbox');
+const lbImg  = document.getElementById('lb-img');
+
+function openLb(idx) {
+  if (currentPage === 'home') {
+    lbSet = IMAGES.slice(0, 5);
+    lbIdx = idx;
+  } else {
+    lbSet = IMAGES.slice(5);
+    lbIdx = idx - 5;
+  }
+  renderLb();
+  lb.style.display = 'flex';
+  requestAnimationFrame(() => lb.classList.add('visible','open'));
+  document.body.style.overflow = 'hidden';
+}
+function closeLb() {
+  lb.classList.remove('visible');
+  setTimeout(() => { lb.style.display='none'; lb.classList.remove('open'); document.body.style.overflow=''; }, 380);
+}
+function lbStep(dir) {
+  lbIdx = (lbIdx + dir + lbSet.length) % lbSet.length;
+  renderLb();
+}
+function renderLb() {
+  const d = lbSet[lbIdx];
+  lbImg.style.opacity = '0';
+  lbImg.alt = d.title;
+  lbImg.onload = () => { lbImg.style.transition='opacity .35s'; lbImg.style.opacity='1'; };
+  lbImg.src = d.full;
+  document.getElementById('lb-tag').textContent     = d.tag;
+  document.getElementById('lb-title').textContent   = d.title;
+  document.getElementById('lb-desc').textContent    = d.desc || '';
+  document.getElementById('lb-counter').textContent = `${lbIdx+1} / ${lbSet.length}`;
+}
+function enquireFromLb() {
+  const title = lbSet[lbIdx].title;
+  closeLb();
+  setTimeout(() => {
+    go('contact', null);
+    setTimeout(() => {
+      const sel = document.getElementById('f-type');
+      const msg = document.getElementById('f-msg');
+      if (sel) sel.value = 'print';
+      if (msg) msg.value = `I'm interested in a print of "${title}". Could you let me know the available sizes and pricing?`;
+    }, 500);
+  }, 420);
+}
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('visible')) return;
+  if (e.key==='ArrowRight') lbStep(1);
+  if (e.key==='ArrowLeft')  lbStep(-1);
+  if (e.key==='Escape')     closeLb();
+});
+lb.addEventListener('click', e => { if (e.target===lb) closeLb(); });
+
+/* ═══════════════════════════
+   PORTFOLIO FILTER
+═══════════════════════════ */
+function filterGrid(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.grid-item').forEach(item => {
+    const match = cat === 'all' || item.dataset.cat === cat;
+    if (match) {
+      item.style.display = '';
+      requestAnimationFrame(() => item.classList.remove('hide'));
+    } else {
+      item.classList.add('hide');
+      setTimeout(() => {
+        if (item.classList.contains('hide')) item.style.display = 'none';
+      }, 320);
+    }
+  });
+}
+
+/* ═══════════════════════════
+   CONTACT FORM
+═══════════════════════════ */
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+
+/* ═══════════════════════════
+   INIT
+═══════════════════════════ */
+updateNavActive('home');
+navEl.classList.toggle('scrolled', window.scrollY > 50);
+</script>
+
+
+</body>
+</html>
