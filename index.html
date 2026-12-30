@@ -291,9 +291,17 @@ footer {
 #lb-fail { padding:64px 24px; text-align:center; }
 #lb-fail p { margin-bottom:16px; }
 
+/* The photo on its way between its card and the viewer */
+.lb-fly { position:fixed; z-index:7500; object-fit:cover; pointer-events:none; will-change:transform, clip-path; }
+
 /* Framed preview: pale wall, black frame, white mount */
-.lb-photo { max-width:100%; }
-#lightbox.framed:not(.zoomed) .lb-photo { background:linear-gradient(#DEDAD1,#CBC6BB); padding:clamp(20px,4vmin,44px); }
+.lb-photo { position:relative; isolation:isolate; max-width:100%; }
+.lb-photo::before {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(#DEDAD1,#CBC6BB); opacity:0; transition:opacity .4s var(--ease);
+}
+#lightbox.framed:not(.zoomed) .lb-photo { padding:clamp(20px,4vmin,44px); }
+#lightbox.framed:not(.zoomed) .lb-photo::before { opacity:1; }
 #lightbox.framed:not(.zoomed) #lb-img {
   max-width:100%; max-height:50vh;
   padding:clamp(14px,4vmin,40px); background:#FAF8F3;
@@ -400,35 +408,35 @@ footer {
   font-size: clamp(52px,9vw,110px);
   font-weight:300; line-height:.92; letter-spacing:-.01em;
   color:var(--cream); margin-bottom:28px;
-  opacity:0; animation:fadeUp .9s .5s var(--ease-out) forwards;
+  opacity:0; animation:fadeUp .7s var(--ease-out) forwards;
 }
 .hero-title em {
   display:block; color:var(--gold); font-style:italic; font-weight:300;
 }
 .hero-place {
   font-size:15px; color:var(--text-2); margin-bottom:36px;
-  opacity:0; animation:fadeUp .8s 1.1s var(--ease-out) forwards;
+  opacity:0; animation:fadeUp .7s .2s var(--ease-out) forwards;
 }
 .hero-rule {
   width:0; height:1px; background:var(--gold); opacity:.5;
   margin-bottom:24px;
-  animation:growW .7s .85s var(--ease-out) forwards;
+  animation:growW .6s .15s var(--ease-out) forwards;
 }
 @keyframes growW { from{width:0} to{width:44px} }
 .hero-tagline {
   font-family:'EB Garamond',serif; font-style:italic; font-size:clamp(16px,2vw,22px);
   color:var(--cream); margin-bottom:6px; letter-spacing:.05em;
-  opacity:0; animation:fadeUp .8s 1s var(--ease-out) forwards;
+  opacity:0; animation:fadeUp .7s .15s var(--ease-out) forwards;
 }
 .hero-btns {
   display:flex; gap:14px; flex-wrap:wrap;
-  opacity:0; animation:fadeUp .8s 1.2s var(--ease-out) forwards;
+  opacity:0; animation:fadeUp .7s .25s var(--ease-out) forwards;
 }
 .hero-scroll {
   position:absolute; bottom:clamp(28px,4vh,48px); right:clamp(20px,4vw,56px);
   z-index:2;
   font-size:13px; color:var(--text-2); text-align:right;
-  opacity:0; animation:fadeIn .8s 1.6s forwards;
+  opacity:0; animation:fadeIn .6s .35s forwards;
 }
 .hero-cam-mobile { display:none; }
 @media (max-width:600px) {
@@ -1496,23 +1504,78 @@ let lbOpen = false;
 const lb     = document.getElementById('lightbox');
 const lbImg  = document.getElementById('lb-img');
 
+/* Where the photo itself sits in the viewer, without its mount and frame */
+function photoRect() {
+  const r = lbImg.getBoundingClientRect(), cs = getComputedStyle(lbImg);
+  const edge = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+  return { left:r.left + edge, top:r.top + edge, width:r.width - 2 * edge, height:r.height - 2 * edge };
+}
+/* Transform that places a box sitting at `to` over the box `from` */
+function placeOver(from, to) {
+  const scale = Math.max(from.width / to.width, from.height / to.height);
+  const x = from.left + from.width / 2 - to.left - to.width / 2;
+  const y = from.top + from.height / 2 - to.top - to.height / 2;
+  return { scale, transform:`translate(${x}px,${y}px) scale(${scale})` };
+}
+/* The photo's card on the page behind, if it can be seen */
+function cardPhoto() {
+  const img = document.querySelector(`.page.active a[href="#${currentPage}/${slug(lbSet[lbIdx].title)}"] img`);
+  const r = img?.getBoundingClientRect();
+  return r?.width && r.bottom > 64 && r.top < innerHeight ? img : null;
+}
+const EASE = 'cubic-bezier(.16,1,.3,1)';
+let endFlight = () => {};
+/* Moves a copy of the photo between its card and the viewer. `ready` holds it in place until the real photo can take over. */
+function flyPhoto(card, cardRect, viewRect, opening, ready) {
+  endFlight();
+  const fly = document.createElement('img');
+  const { scale, transform } = placeOver(cardRect, viewRect);
+  const cropX = (1 - cardRect.width / viewRect.width / scale) * 50, cropY = (1 - cardRect.height / viewRect.height / scale) * 50;
+  const atCard = { transform, clipPath:`inset(${cropY}% ${cropX}%)` }, atView = { transform:'none', clipPath:'inset(0%)' };
+  fly.className = 'lb-fly';
+  fly.alt = '';
+  fly.src = opening ? card.currentSrc : lbImg.src;
+  Object.assign(fly.style, { left:`${viewRect.left}px`, top:`${viewRect.top}px`, width:`${viewRect.width}px`, height:`${viewRect.height}px` });
+  document.body.append(fly);
+  card.style.visibility = lbImg.style.visibility = 'hidden';
+  let ended = false;
+  const end = endFlight = () => {
+    if (ended) return;
+    ended = true;
+    card.style.visibility = lbImg.style.visibility = '';
+    fly.remove();
+  };
+  const move = fly.animate(opening ? [atCard, atView] : [atView, atCard], { duration:opening ? 480 : 360, easing:EASE, fill:'both' });
+  Promise.all([move.finished, ready]).then(end, end);
+}
+
 function showLb(set, idx) {
   lbSet = set;
   lbIdx = idx;
-  renderLb();
+  endFlight();
+  const card = !lbOpen && !calmMotion && cardPhoto();
+  const from = card && card.getBoundingClientRect();
+  const ready = renderLb(), shape = lbImg.decode();
   if (lbOpen) return;
   lbOpen = true;
   updateTitle();
   lb.style.display = 'flex';
   requestAnimationFrame(() => lb.classList.add('visible','open'));
   document.body.style.overflow = 'hidden';
+  if (card) {
+    // The blank needs a moment to load before the photo's place can be measured
+    const start = () => { if (lbOpen && lbSet[lbIdx] === set[idx]) flyPhoto(card, from, photoRect(), true, ready); };
+    shape.then(start, start);
+  }
   lb.querySelector('.lb-close').focus();
   setBehindInert(true);
 }
 function hideLb() {
   if (!lbOpen) return;
   lbOpen = false;
+  endFlight();
   setZoom(false);
+  const from = photoRect();
   setBehindInert(false);
   const card = document.querySelector(`.page.active a[href="#${currentPage}/${slug(lbSet[lbIdx].title)}"]`);
   if (card) {
@@ -1523,6 +1586,11 @@ function hideLb() {
   updateTitle();
   lb.classList.remove('visible');
   document.body.style.overflow = '';
+  const photo = !calmMotion && lbImg.style.opacity === '1' && readHash().page === currentPage && cardPhoto();
+  if (photo) {
+    card.classList.remove('photo-reveal');
+    flyPhoto(photo, photo.getBoundingClientRect(), from, false);
+  }
   setTimeout(() => { if (!lbOpen) { lb.style.display='none'; lb.classList.remove('open'); } }, 380);
 }
 /* Keeps keyboard and screen reader focus inside the open viewer */
@@ -1542,6 +1610,7 @@ function lbStep(dir) {
 const cardFor = d => document.querySelector(`.grid-item[href="#portfolio/${slug(d.title)}"]`);
 function renderLb() {
   const d = lbSet[lbIdx];
+  endFlight();
   const ratio = parseFloat(cardFor(d).style.getPropertyValue('--r'));
   const zoom = document.getElementById('lb-zoom');
   const fail = document.getElementById('lb-fail');
@@ -1552,9 +1621,17 @@ function renderLb() {
   fail.hidden = true;
   lbImg.style.opacity = '0';
   lbImg.alt = `${d.species}, ${d.loc}`;
-  lbImg.onload  = () => { lbImg.style.opacity = '1'; };
-  lbImg.onerror = () => { zoom.hidden = true; fail.hidden = false; };
-  lbImg.src = d.full;
+  // A blank of the same shape holds the space until the photo arrives
+  lbImg.src = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='${Math.min(2200, 2200 * ratio)}' height='${Math.min(2200, 2200 / ratio)}'/>`;
+  const full = new Image();
+  full.src = d.full;
+  const ready = full.decode().then(() => {
+    if (d !== lbSet[lbIdx]) return;
+    lbImg.src = full.src;
+    lbImg.style.opacity = '1';
+  }, () => {
+    if (d === lbSet[lbIdx]) { zoom.hidden = true; fail.hidden = false; }
+  });
   document.getElementById('lb-tag').textContent     = d.species;
   document.getElementById('lb-title').textContent   = d.title;
   document.getElementById('lb-desc').textContent    = d.desc;
@@ -1563,6 +1640,7 @@ function renderLb() {
   showSimilar(d);
   lb.scrollTop = 0;
   if (lbOpen) updateTitle();
+  return ready;
 }
 
 /* Similar photos: same animal first, then the same kind, then the same place */
@@ -1595,12 +1673,29 @@ function openSimilar(o) {
   document.getElementById('lb-zoom').focus({ preventScroll:true });
 }
 function toggleFrame() {
+  endFlight();
+  const from = photoRect();
+  const below = ['.lb-meta-left','#lb-more'].map(q => lb.querySelector(q));
+  const was = below.map(el => el.getBoundingClientRect());
   const on = lb.classList.toggle('framed');
   document.getElementById('lb-frame').textContent = on ? 'Remove frame' : 'See it framed';
   document.getElementById('lb-frame-note').hidden = !on;
   lb.scrollTop = 0;
+  if (calmMotion) return;
+  // The photo steps back while the mount and frame are uncovered around it
+  const timing = { duration:on ? 650 : 350, easing:'cubic-bezier(.33,1,.68,1)' };
+  const to = photoRect(), edge = (lbImg.offsetWidth - to.width) / 2;
+  lbImg.animate([
+    { transform:placeOver(from, to).transform, clipPath:`inset(${edge}px)` },
+    { transform:'none', clipPath:on ? 'inset(-50px)' : 'inset(0px)' }
+  ], timing);
+  below.forEach((el, i) => {
+    const r = el.getBoundingClientRect();
+    el.animate([{ transform:`translate(${was[i].left - r.left}px,${was[i].top - r.top}px)` }, { transform:'none' }], timing);
+  });
 }
 function setZoom(on) {
+  if (on) endFlight();
   lb.classList.toggle('zoomed', on);
   document.getElementById('lb-zoom').setAttribute('aria-label', on ? 'Shrink photo' : 'Enlarge photo');
   if (on) {
