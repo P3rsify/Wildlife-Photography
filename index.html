@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shayan Zadeh Photography — Still. Wild. True.</title>
-<meta name="description" content="Wildlife photography from the Surrey Hills AONB and surrounding countryside. Prints available. Canon 7D Mark II · Sigma 150–600mm.">
+<meta name="description" content="Wildlife photography from the Surrey Hills AONB and surrounding countryside. Prints available. Canon 7D Mark II and R7 · Sigma 150–600mm.">
 
 <!-- Open Graph -->
 <meta property="og:type"        content="website">
@@ -27,8 +27,37 @@
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="canonical" href="https://p3rsify.github.io/Wildlife-Photography/">
 <meta name="theme-color" content="#0E1A0D">
-<link rel="preload" as="image" href="images/large/hero-heron.webp" media="(min-width:601px)" fetchpriority="high">
-<link rel="preload" as="image" href="images/large/hero-bluetit.webp" media="(max-width:600px)" fetchpriority="high">
+<script>
+/* An opening photo at random, never the same one twice running: three for wide screens, four for phones and upright tablets.
+   Positions are in the CSS under HOME — HERO. */
+const HEROES = {
+  wide: [
+    ['hero-wagtail',   '“Surrey Gold”, a grey wagtail at Beddington Park'],
+    ['hero-heron',     '“Still”, a grey heron at Blanchman’s Farm'],
+    ['hero-fox',       '“Eye to Eye”, a red fox'],
+  ],
+  phone: [
+    ['hero-deer',      '“Ghost”, a fallow deer at Knole Park, Kent'],
+    ['hero-robin',     '“Out of the Dark”, a juvenile robin'],
+    ['hero-bluetit',   '“Before I Knew What I Was Doing”, a blue tit at Beddington Park'],
+    ['hero-stonechat', '“Top Spot”, a stonechat'],
+  ],
+};
+const hero = {};
+for (const screen in HEROES) {
+  const n = HEROES[screen].length;
+  let pick = Math.floor(Math.random() * n);
+  try {
+    const key = 'hero-' + screen;
+    if (localStorage.getItem(key) === String(pick)) pick = (pick + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    localStorage.setItem(key, pick);
+  } catch {} // storage can be blocked; the pick is still random
+  hero[screen] = HEROES[screen][pick];
+  document.documentElement.dataset[screen] = pick;
+}
+const tall = matchMedia('(max-width:600px), (max-width:900px) and (orientation:portrait)').matches; // phones and upright tablets
+document.head.append(Object.assign(document.createElement('link'), { rel:'preload', as:'image', fetchPriority:'high', href:`images/large/${hero[tall ? 'phone' : 'wide'][0]}.webp` }));
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
@@ -311,6 +340,7 @@ footer {
   border:clamp(7px,1.3vmin,12px) solid #1B1916;
   box-shadow:0 14px 26px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.3);
 }
+#lb-price { font-size:13px; color:var(--text-2); margin-top:10px; }
 #lb-frame-note { font-size:13px; color:var(--text-3); margin-top:10px; }
 .lb-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
 
@@ -382,13 +412,26 @@ footer {
 .hero-bg::after {
   content:''; position:absolute; inset:0;
   background:
-    linear-gradient(to bottom, rgba(14,26,13,.65) 0%, transparent 24%),
+    linear-gradient(to bottom, rgba(14,26,13,.65) 0%, rgba(14,26,13,.6) 11%, transparent 30%),
     linear-gradient(to top, rgba(14,26,13,.95) 8%, transparent 42%),
     linear-gradient(to right, rgba(14,26,13,.75) 0%, rgba(14,26,13,.55) 32%, transparent 58%);
 }
+/* The photo and where to hold it: on wide screens, and on phones and upright tablets (with its height) */
+:root {
+  --hero-wide:url("images/large/hero-wagtail.webp"); --wide-at:35% 0;
+  --hero-phone:url("images/large/hero-deer.webp"); --phone-at:42% 50%; --phone-h:89%;
+  --phone-top:rgba(14,26,13,.65) 0%, transparent 20%;
+}
+@media (max-height:500px) { :root { --wide-at:0 0; } } /* sideways phones: keep the beak off the name */
+[data-wide="1"]  { --hero-wide:url("images/large/hero-heron.webp"); --wide-at:50% 40%; }
+[data-wide="2"]  { --hero-wide:url("images/large/hero-fox.webp"); --wide-at:50% 75%; }
+[data-phone="1"] { --hero-phone:url("images/large/hero-robin.webp"); --phone-at:79% 0; --phone-h:100%; }
+[data-phone="2"] { --hero-phone:url("images/large/hero-bluetit.webp"); --phone-at:65% 85%; --phone-h:160%; }
+[data-phone="3"] { --hero-phone:url("images/large/hero-stonechat.webp"); --phone-at:61% -14svh; --phone-h:100%;
+  --phone-top:rgba(14,26,13,.8) 0%, rgba(14,26,13,.6) 12%, transparent 27%; } /* pale sky: more shade behind the logo */
 .hero-bg-img {
   position:absolute; inset:0;
-  background: url("images/large/hero-heron.webp") center 40% / cover no-repeat;
+  background: var(--hero-wide) var(--wide-at) / cover no-repeat;
   animation: kenburns 5s var(--ease-out) both; /* settles once; endless motion would need a pause control */
 }
 @keyframes kenburns {
@@ -436,7 +479,7 @@ footer {
   opacity:0; animation:fadeIn .6s .35s forwards;
 }
 .hero-cam-mobile { display:none; }
-@media (max-width:600px) {
+@media (max-width:600px), (max-width:900px) and (orientation:portrait) {
   .hero-cam-desktop { display:none; }
   .hero-cam-mobile  { display:block; }
 }
@@ -644,6 +687,30 @@ footer {
 .phil-item p { font-size:16px; color:var(--text-2); line-height:1.8; max-width:36em; text-wrap:pretty; }
 
 /* ═══════════════════════════
+   PRINTS PAGE
+═══════════════════════════ */
+#prints { padding-top: var(--nav-h); }
+/* The same pale wall as the framed preview, with both sheets to scale */
+.print-wall {
+  --a3:clamp(170px,26vw,340px);
+  display:flex; justify-content:center; align-items:flex-end; gap:clamp(24px,7vw,110px);
+  padding:clamp(48px,6vw,84px) var(--gutter);
+  background:linear-gradient(#DEDAD1,#CBC6BB); color:var(--deep);
+}
+.print-size { width:var(--a3); }
+.print-size.a4 { width:calc(var(--a3) * .707); }
+.print-sheet {
+  display:flex; align-items:center; aspect-ratio:297/420; padding:0 7%;
+  background:#FAF8F3; box-shadow:0 10px 20px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.2);
+}
+.print-sheet img { width:100%; height:auto; }
+.print-size h2 { font-family:'EB Garamond',serif; font-size:30px; font-weight:400; line-height:1.2; margin-top:22px; }
+.print-size p { font-size:14px; line-height:1.6; }
+.print-size .print-price { font-family:'EB Garamond',serif; font-size:24px; }
+.print-steps { padding-left:1.2em; font-size:16px; color:var(--text-2); line-height:1.8; max-width:36em; }
+.print-steps li + li { margin-top:8px; }
+
+/* ═══════════════════════════
    CONTACT PAGE
 ═══════════════════════════ */
 #contact { padding-top: var(--nav-h); }
@@ -701,6 +768,7 @@ footer {
   background:none; border:none; cursor:pointer; font-size:14px; color:var(--gold);
 }
 .form-group { margin-bottom:24px; }
+.form-group[hidden] { display:none; }
 .form-group label {
   display:block; font-size:14px; font-weight:500; color:var(--sage); margin-bottom:6px;
 }
@@ -761,7 +829,6 @@ footer {
 }
 
 @media (max-width:900px) {
-  .hero-bg-img { background-position:80% 40%; } /* keeps the heron's head in tall crops */
   .nav-links { display:none; }
 
   /* caption sits under the buttons instead of over them */
@@ -794,14 +861,17 @@ footer {
   #lightbox.framed:not(.zoomed) #lb-img { max-height:40vh; }
   .lb-body { max-width:96vw; }
   .lb-meta { max-width:calc(100vw - 2 * var(--gutter)); }
+}
 
+/* Opening photo on phones and upright tablets */
+@media (max-width:600px), (max-width:900px) and (orientation:portrait) {
   .hero-bg-img {
-    background-image: url("images/large/hero-bluetit.webp");
-    background-size: auto 160%; background-position: 65% 85%;
+    background-image: var(--hero-phone);
+    background-size: auto var(--phone-h); background-position: var(--phone-at);
   }
   .hero-bg::after {
     background:
-      linear-gradient(to bottom, rgba(14,26,13,.65) 0%, transparent 20%),
+      linear-gradient(to bottom, var(--phone-top)),
       linear-gradient(to top, rgba(14,26,13,.95) 12%, rgba(14,26,13,.6) 45%, transparent 62%);
   }
 }
@@ -849,6 +919,7 @@ footer {
           <button id="lb-enquire" class="btn btn-solid" onclick="enquireFromLb()">Ask about this print</button>
           <button id="lb-frame" class="btn btn-outline" onclick="toggleFrame()">See it framed</button>
         </div>
+        <div id="lb-price">A4 £35, A3 £55. UK delivery included.</div>
         <div id="lb-frame-note" hidden>Framed preview only, not to scale.</div>
         <div id="lb-exif"></div>
       </div>
@@ -873,6 +944,7 @@ footer {
   </a>
   <ul class="nav-links">
     <li><a href="#portfolio" data-page="portfolio">Portfolio</a></li>
+    <li><a href="#prints" data-page="prints">Prints</a></li>
     <li><a href="#about" data-page="about">About</a></li>
     <li><a href="#contact" data-page="contact">Contact</a></li>
   </ul>
@@ -885,6 +957,7 @@ footer {
 <nav id="nav-drawer" aria-label="Menu">
   <ul>
     <li><a href="#portfolio" data-page="portfolio" onclick="closeNav()">Portfolio</a></li>
+    <li><a href="#prints" data-page="prints" onclick="closeNav()">Prints</a></li>
     <li><a href="#about" data-page="about" onclick="closeNav()">About</a></li>
     <li><a href="#contact" data-page="contact" onclick="closeNav()">Contact</a></li>
   </ul>
@@ -912,8 +985,8 @@ footer {
       </div>
     </div>
     <div class="hero-scroll">
-      <div class="hero-cam-desktop">“Still”, a grey heron at Blanchman’s Farm</div>
-      <div class="hero-cam-mobile">“Before I Knew What I Was Doing”, a blue tit at Beddington Park</div>
+      <div class="hero-cam-desktop">“Surrey Gold”, a grey wagtail at Beddington Park</div>
+      <div class="hero-cam-mobile">“Ghost”, a fallow deer at Knole Park, Kent</div>
     </div>
   </section>
 
@@ -964,7 +1037,7 @@ footer {
         <span class="photo-species">Egyptian Goose</span>
       </a>
     </div>
-    <a href="#portfolio" class="btn btn-solid" style="margin-top:40px;">See all 23 photographs</a>
+    <a href="#portfolio" class="btn btn-solid" style="margin-top:40px;">See all 25 photographs</a>
   </section>
 
 </div>
@@ -983,130 +1056,204 @@ footer {
   </div>
 
   <div class="filter-bar">
-    <button class="filter-btn active" aria-pressed="true" onclick="filterGrid('all',this)">All (23)</button>
+    <button class="filter-btn active" aria-pressed="true" onclick="filterGrid('all',this)">All (25)</button>
     <button class="filter-btn" aria-pressed="false" onclick="filterGrid('birds',this)">Birds (20)</button>
-    <button class="filter-btn" aria-pressed="false" onclick="filterGrid('mammals',this)">Mammals (3)</button>
+    <button class="filter-btn" aria-pressed="false" onclick="filterGrid('mammals',this)">Mammals (5)</button>
   </div>
 
   <div class="port-grid-wrap">
     <div class="port-grid gallery" id="port-grid">
 
-      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:0.800" href="#portfolio/the-moment-it-looked-back">
-        <span class="photo-frame"><img src="images/small/kite.webp" srcset="images/small/kite.webp 640w, images/large/kite.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
-        <span class="photo-title">The Moment It Looked Back</span>
-        <span class="photo-species">Red Kite</span>
+      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:0.800" href="#portfolio/already-home">
+        <span class="photo-frame"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Already Home</span>
+        <span class="photo-species">European Robin</span>
       </a>
-      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:2.350" href="#portfolio/still">
-        <span class="photo-frame"><img src="images/small/heron.webp" srcset="images/small/heron.webp 1129w, images/large/heron.webp 2200w" sizes="(max-width:600px) 95vw, 63vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Still</span>
-        <span class="photo-species">Grey Heron</span>
+      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:0.750" href="#portfolio/top-spot">
+        <span class="photo-frame"><img src="images/small/stonechat.webp" srcset="images/small/stonechat.webp 640w, images/large/stonechat.webp 1650w" sizes="(max-width:600px) 50vw, 21vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Top Spot</span>
+        <span class="photo-species">Stonechat</span>
       </a>
       <a class="photo-card grid-item photo-reveal rd2" data-cat="mammals" style="--r:1.705" href="#portfolio/ghost">
         <span class="photo-frame"><img src="images/small/deer.webp" srcset="images/small/deer.webp 819w, images/large/deer.webp 2200w" sizes="(max-width:600px) 95vw, 46vw" alt="" loading="lazy"></span>
         <span class="photo-title">Ghost</span>
         <span class="photo-species">Fallow Deer</span>
       </a>
-      <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:0.865" href="#portfolio/wrong-continent-right-tree">
-        <span class="photo-frame"><img src="images/small/parakeet.webp" srcset="images/small/parakeet.webp 640w, images/large/parakeet.webp 1903w" sizes="(max-width:600px) 50vw, 23vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Wrong Continent, Right Tree</span>
-        <span class="photo-species">Ring-necked Parakeet</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:1.333" href="#portfolio/one-white-eye">
-        <span class="photo-frame"><img src="images/small/duck.webp" srcset="images/small/duck.webp 640w, images/large/duck.webp 2200w" sizes="(max-width:600px) 95vw, 36vw" alt="" loading="lazy"></span>
-        <span class="photo-title">One White Eye</span>
-        <span class="photo-species">Tufted Duck</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:0.800" href="#portfolio/found-light">
-        <span class="photo-frame"><img src="images/small/bluetit.webp" srcset="images/small/bluetit.webp 640w, images/large/bluetit.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Found Light</span>
-        <span class="photo-species">Blue Tit</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:2.503" href="#portfolio/barely-touching">
-        <span class="photo-frame"><img src="images/small/coot.webp" srcset="images/small/coot.webp 1201w, images/large/coot.webp 2200w" sizes="(max-width:600px) 95vw, 68vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Barely Touching</span>
-        <span class="photo-species">Eurasian Coot</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:1.334" href="#portfolio/the-uninvited-guest">
-        <span class="photo-frame"><img src="images/small/goose.webp" srcset="images/small/goose.webp 640w, images/large/goose.webp 2200w" sizes="(max-width:600px) 95vw, 36vw" alt="" loading="lazy"></span>
-        <span class="photo-title">The Uninvited Guest</span>
-        <span class="photo-species">Egyptian Goose</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:1.334" href="#portfolio/can-i-help-you">
-        <span class="photo-frame"><img src="images/small/robin.webp" srcset="images/small/robin.webp 640w, images/large/robin.webp 2200w" sizes="(max-width:600px) 95vw, 36vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Can I Help You?</span>
-        <span class="photo-species">European Robin</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:1.778" href="#portfolio/low-and-fast">
-        <span class="photo-frame"><img src="images/small/egret.webp" srcset="images/small/egret.webp 853w, images/large/egret.webp 2200w" sizes="(max-width:600px) 95vw, 48vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Low and Fast</span>
-        <span class="photo-species">Little Egret</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:0.800" href="#portfolio/already-home">
-        <span class="photo-frame"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Already Home</span>
-        <span class="photo-species">European Robin</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:1.250" href="#portfolio/overlooked">
-        <span class="photo-frame"><img src="images/small/sparrow.webp" srcset="images/small/sparrow.webp 640w, images/large/sparrow.webp 2200w" sizes="(max-width:600px) 95vw, 34vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Overlooked</span>
-        <span class="photo-species">House Sparrow</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:1.500" href="#portfolio/veteran">
-        <span class="photo-frame"><img src="images/small/heronpond.webp" srcset="images/small/heronpond.webp 720w, images/large/heronpond.webp 2200w" sizes="(max-width:600px) 95vw, 40vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Veteran</span>
-        <span class="photo-species">Grey Heron</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:1.777" href="#portfolio/white-on-white">
-        <span class="photo-frame"><img src="images/small/swan.webp" srcset="images/small/swan.webp 853w, images/large/swan.webp 2200w" sizes="(max-width:600px) 95vw, 48vw" alt="" loading="lazy"></span>
-        <span class="photo-title">White on White</span>
-        <span class="photo-species">Mute Swan</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd2" data-cat="mammals" style="--r:0.800" href="#portfolio/watching-you-watch-me">
-        <span class="photo-frame"><img src="images/small/roedeer.webp" srcset="images/small/roedeer.webp 640w, images/large/roedeer.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Watching You Watch Me</span>
-        <span class="photo-species">Roe Deer</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:2.350" href="#portfolio/just-the-gull">
-        <span class="photo-frame"><img src="images/small/gull.webp" srcset="images/small/gull.webp 1129w, images/large/gull.webp 2200w" sizes="(max-width:600px) 95vw, 63vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Just the Gull</span>
-        <span class="photo-species">Herring Gull</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal" data-cat="mammals" style="--r:0.750" href="#portfolio/neighbourhood-watch">
-        <span class="photo-frame"><img src="images/small/squirrel.webp" srcset="images/small/squirrel.webp 640w, images/large/squirrel.webp 1650w" sizes="(max-width:600px) 50vw, 20vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Neighbourhood Watch</span>
-        <span class="photo-species">Grey Squirrel</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:0.800" href="#portfolio/the-span">
-        <span class="photo-frame"><img src="images/small/kitewing.webp" srcset="images/small/kitewing.webp 640w, images/large/kitewing.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
-        <span class="photo-title">The Span</span>
-        <span class="photo-species">Red Kite</span>
-      </a>
-      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:1.250" href="#portfolio/robin-singing-on-branch">
-        <span class="photo-frame"><img src="images/small/robinbranch.webp" srcset="images/small/robinbranch.webp 640w, images/large/robinbranch.webp 2200w" sizes="(max-width:600px) 95vw, 34vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Robin Singing on Branch</span>
-        <span class="photo-species">European Robin</span>
-      </a>
       <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:2.350" href="#portfolio/surrey-gold">
-        <span class="photo-frame"><img src="images/small/wagtail.webp" srcset="images/small/wagtail.webp 1129w, images/large/wagtail.webp 2200w" sizes="(max-width:600px) 95vw, 63vw" alt="" loading="lazy"></span>
+        <span class="photo-frame"><img src="images/small/wagtail.webp" srcset="images/small/wagtail.webp 1129w, images/large/wagtail.webp 2200w" sizes="(max-width:600px) 95vw, 52vw" alt="" loading="lazy"></span>
         <span class="photo-title">Surrey Gold</span>
         <span class="photo-species">Grey Wagtail</span>
       </a>
-      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:0.800" href="#portfolio/the-quiet-one">
-        <span class="photo-frame"><img src="images/small/cootreeds.webp" srcset="images/small/cootreeds.webp 640w, images/large/cootreeds.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
-        <span class="photo-title">The Quiet One</span>
-        <span class="photo-species">Eurasian Coot</span>
+      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:0.800" href="#portfolio/the-moment-it-looked-back">
+        <span class="photo-frame"><img src="images/small/kite.webp" srcset="images/small/kite.webp 640w, images/large/kite.webp 1760w" sizes="(max-width:600px) 50vw, 18vw" alt="" loading="lazy"></span>
+        <span class="photo-title">The Moment It Looked Back</span>
+        <span class="photo-species">Red Kite</span>
       </a>
       <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:0.800" href="#portfolio/before-i-knew-what-i-was-doing">
-        <span class="photo-frame"><img src="images/small/bluetitreeds.webp" srcset="images/small/bluetitreeds.webp 640w, images/large/bluetitreeds.webp 1760w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
+        <span class="photo-frame"><img src="images/small/bluetitreeds.webp" srcset="images/small/bluetitreeds.webp 640w, images/large/bluetitreeds.webp 1760w" sizes="(max-width:600px) 50vw, 18vw" alt="" loading="lazy"></span>
         <span class="photo-title">Before I Knew What I Was Doing</span>
         <span class="photo-species">Blue Tit</span>
       </a>
-      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:1.158" href="#portfolio/after-rain">
-        <span class="photo-frame"><img src="images/small/robinstump.webp" srcset="images/small/robinstump.webp 640w, images/large/robinstump.webp 2200w" sizes="(max-width:600px) 95vw, 31vw" alt="" loading="lazy"></span>
+      <a class="photo-card grid-item photo-reveal rd2" data-cat="mammals" style="--r:1.250" href="#portfolio/eye-to-eye">
+        <span class="photo-frame"><img src="images/small/fox.webp" srcset="images/small/fox.webp 640w, images/large/fox.webp 2200w" sizes="(max-width:600px) 95vw, 28vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Eye to Eye</span>
+        <span class="photo-species">Red Fox</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd3" data-cat="mammals" style="--r:1.500" href="#portfolio/caught-looking">
+        <span class="photo-frame"><img src="images/small/muntjac.webp" srcset="images/small/muntjac.webp 720w, images/large/muntjac.webp 2200w" sizes="(max-width:600px) 95vw, 33vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Caught Looking</span>
+        <span class="photo-species">Muntjac Deer</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:1.250" href="#portfolio/robin-singing-on-branch">
+        <span class="photo-frame"><img src="images/small/robinbranch.webp" srcset="images/small/robinbranch.webp 640w, images/large/robinbranch.webp 2200w" sizes="(max-width:600px) 95vw, 28vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Robin Singing on Branch</span>
+        <span class="photo-species">European Robin</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:2.350" href="#portfolio/still">
+        <span class="photo-frame"><img src="images/small/heron.webp" srcset="images/small/heron.webp 1129w, images/large/heron.webp 2200w" sizes="(max-width:600px) 95vw, 51vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Still</span>
+        <span class="photo-species">Grey Heron</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:1.778" href="#portfolio/low-and-fast">
+        <span class="photo-frame"><img src="images/small/egret.webp" srcset="images/small/egret.webp 853w, images/large/egret.webp 2200w" sizes="(max-width:600px) 95vw, 38vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Low and Fast</span>
+        <span class="photo-species">Little Egret</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:1.158" href="#portfolio/after-rain">
+        <span class="photo-frame"><img src="images/small/robinstump.webp" srcset="images/small/robinstump.webp 640w, images/large/robinstump.webp 2200w" sizes="(max-width:600px) 95vw, 25vw" alt="" loading="lazy"></span>
         <span class="photo-title">After Rain</span>
         <span class="photo-species">European Robin</span>
       </a>
+      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:1.250" href="#portfolio/just-the-gull">
+        <span class="photo-frame"><img src="images/small/gull.webp" srcset="images/small/gull.webp 640w, images/large/gull.webp 2200w" sizes="(max-width:600px) 95vw, 27vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Just the Gull</span>
+        <span class="photo-species">Black-headed Gull</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:1.777" href="#portfolio/white-on-white">
+        <span class="photo-frame"><img src="images/small/swan.webp" srcset="images/small/swan.webp 853w, images/large/swan.webp 2200w" sizes="(max-width:600px) 95vw, 38vw" alt="" loading="lazy"></span>
+        <span class="photo-title">White on White</span>
+        <span class="photo-species">Mute Swan</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:1.500" href="#portfolio/mirror">
+        <span class="photo-frame"><img src="images/small/grebe.webp" srcset="images/small/grebe.webp 720w, images/large/grebe.webp 2200w" sizes="(max-width:600px) 95vw, 44vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Mirror</span>
+        <span class="photo-species">Little Grebe</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd3" data-cat="mammals" style="--r:0.750" href="#portfolio/neighbourhood-watch">
+        <span class="photo-frame"><img src="images/small/squirrel.webp" srcset="images/small/squirrel.webp 640w, images/large/squirrel.webp 1650w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Neighbourhood Watch</span>
+        <span class="photo-species">Grey Squirrel</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:0.750" href="#portfolio/small-wonder">
+        <span class="photo-frame"><img src="images/small/longtailedtit.webp" srcset="images/small/longtailedtit.webp 640w, images/large/longtailedtit.webp 1650w" sizes="(max-width:600px) 50vw, 22vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Small Wonder</span>
+        <span class="photo-species">Long-tailed Tit</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd1" data-cat="birds" style="--r:1.500" href="#portfolio/veteran">
+        <span class="photo-frame"><img src="images/small/heronpond.webp" srcset="images/small/heronpond.webp 720w, images/large/heronpond.webp 2200w" sizes="(max-width:600px) 95vw, 41vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Veteran</span>
+        <span class="photo-species">Grey Heron</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:1.778" href="#portfolio/open-wide">
+        <span class="photo-frame"><img src="images/small/cootchick.webp" srcset="images/small/cootchick.webp 853w, images/large/cootchick.webp 2200w" sizes="(max-width:600px) 95vw, 48vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Open Wide</span>
+        <span class="photo-species">Eurasian Coot</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:1.382" href="#portfolio/camo">
+        <span class="photo-frame"><img src="images/small/greenfinch.webp" srcset="images/small/greenfinch.webp 664w, images/large/greenfinch.webp 2200w" sizes="(max-width:600px) 95vw, 35vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Camo</span>
+        <span class="photo-species">Greenfinch</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:1.333" href="#portfolio/eel-for-breakfast">
+        <span class="photo-frame"><img src="images/small/cormorant.webp" srcset="images/small/cormorant.webp 640w, images/large/cormorant.webp 2200w" sizes="(max-width:600px) 95vw, 34vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Eel for Breakfast</span>
+        <span class="photo-species">Cormorant</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd1" data-cat="mammals" style="--r:0.800" href="#portfolio/watching-you-watch-me">
+        <span class="photo-frame"><img src="images/small/roedeer.webp" srcset="images/small/roedeer.webp 640w, images/large/roedeer.webp 1760w" sizes="(max-width:600px) 50vw, 20vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Watching You Watch Me</span>
+        <span class="photo-species">Roe Deer</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd2" data-cat="birds" style="--r:0.865" href="#portfolio/wrong-continent-right-tree">
+        <span class="photo-frame"><img src="images/small/parakeet.webp" srcset="images/small/parakeet.webp 640w, images/large/parakeet.webp 1903w" sizes="(max-width:600px) 50vw, 19vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Wrong Continent, Right Tree</span>
+        <span class="photo-species">Ring-necked Parakeet</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal rd3" data-cat="birds" style="--r:1.334" href="#portfolio/the-uninvited-guest">
+        <span class="photo-frame"><img src="images/small/goose.webp" srcset="images/small/goose.webp 640w, images/large/goose.webp 2200w" sizes="(max-width:600px) 95vw, 28vw" alt="" loading="lazy"></span>
+        <span class="photo-title">The Uninvited Guest</span>
+        <span class="photo-species">Egyptian Goose</span>
+      </a>
+      <a class="photo-card grid-item photo-reveal" data-cat="birds" style="--r:1.250" href="#portfolio/out-of-the-dark">
+        <span class="photo-frame"><img src="images/small/robinwoodland.webp" srcset="images/small/robinwoodland.webp 640w, images/large/robinwoodland.webp 2200w" sizes="(max-width:600px) 95vw, 27vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Out of the Dark</span>
+        <span class="photo-species">Juvenile European Robin</span>
+      </a>
 
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════
+     PRINTS
+══════════════════════════════ -->
+<div id="prints" class="page">
+
+  <div class="port-intro">
+    <h1 class="port-title">Prints<br><em>for your wall</em></h1>
+    <div class="port-desc">
+      <p>Every photograph comes in two sizes, printed when you order it. UK delivery is included in the price.</p>
+      <p>Your photo is never cropped to fit. It has a white border, so it goes straight into a standard A4 or A3 frame.</p>
+    </div>
+  </div>
+
+  <div class="print-wall">
+    <div class="print-size a4">
+      <div class="print-sheet"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="210px" width="1760" height="2200" alt="“Already Home”, a robin singing among pink blossom, printed on A4 paper with a white border"></div>
+      <h2>A4</h2>
+      <p class="print-price">£35</p>
+      <p>21 × 29.7cm</p>
+    </div>
+    <div class="print-size">
+      <div class="print-sheet"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="300px" width="1760" height="2200" alt="The same photograph on A3 paper, twice the area"></div>
+      <h2>A3</h2>
+      <p class="print-price">£55</p>
+      <p>29.7 × 42cm</p>
+    </div>
+  </div>
+
+  <div class="about-philosophy">
+    <div>
+      <h2 class="section-title" style="margin-bottom:28px;">How to order</h2>
+      <ol class="print-steps">
+        <li>Open a photo you like and choose “Ask about this print”.</li>
+        <li>I’ll reply within 48 hours to confirm the total and how to pay.</li>
+        <li>Once you’ve paid, your print is made and posted to you.</li>
+      </ol>
+      <a href="#portfolio" class="btn btn-solid" style="margin-top:28px;">Choose a photo</a>
+    </div>
+    <div>
+      <div class="phil-item">
+        <h3>Paper</h3>
+        <p>Hahnemühle Photo Rag, a heavy matt paper made from 100% cotton (308gsm). It has no shine, so it’s easy to look at in a bright room. Printed with pigment inks by a specialist lab in London.</p>
+      </div>
+      <div class="phil-item">
+        <h3>Delivery</h3>
+        <p>Free by tracked post to UK addresses, packed flat in a rigid envelope. Please allow up to 10 working days from payment. I only post within the UK for now.</p>
+      </div>
+      <div class="phil-item">
+        <h3>Frames</h3>
+        <p>Prints come unframed. “See it framed” on each photo gives you an idea of how it could look.</p>
+      </div>
+      <div class="phil-item">
+        <h3>Damaged or not for you?</h3>
+        <p>If your print arrives damaged, send me a photo of it and I’ll replace or refund it. If you change your mind, tell me within 14 days of it arriving and post it back undamaged for a full refund. You pay the return postage.</p>
+      </div>
+      <div class="phil-item">
+        <h3>Something bigger?</h3>
+        <p>Some photos have enough detail to print larger than A3. <a href="#contact">Ask me</a> about the one you have in mind.</p>
+      </div>
     </div>
   </div>
 
@@ -1142,7 +1289,7 @@ footer {
 
     <div class="about-story">
       <h2>About <em>the work</em></h2>
-      <p>I’m Shayan Zadeh, a photographer based in the Surrey Hills. Most of the work you see here was made within the Surrey Hills AONB and surrounding countryside, on a Canon 7D Mark II and a Sigma 150–600mm Contemporary lens.</p>
+      <p>I’m Shayan Zadeh, a photographer based in the Surrey Hills. Most of the work you see here was made within the Surrey Hills AONB and surrounding countryside, on a Canon 7D Mark II or R7 with a Sigma 150–600mm Contemporary lens.</p>
       <p>Most of what I photograph is the natural world: birds in flight, deer in woodland, the light on water at six in the morning.</p>
       <blockquote class="pull-quote">
         “The camera records what’s already there. The photographer’s job is to find the right place to stand and then wait long enough for the world to deliver.”
@@ -1154,9 +1301,9 @@ footer {
 
   <dl class="about-kit">
     <div>
-      <dt>Camera</dt>
-      <dd class="kit-value">Canon 7D Mark II</dd>
-      <dd class="kit-note">Released 2014. Still going strong.</dd>
+      <dt>Cameras</dt>
+      <dd class="kit-value">Canon 7D Mark II and R7</dd>
+      <dd class="kit-note">Most of the photos here were taken on the 7D Mark II. These days I mostly use the R7.</dd>
     </div>
     <div>
       <dt>Lens</dt>
@@ -1245,6 +1392,15 @@ footer {
             <option value="press">Press and editorial</option>
           </select>
         </div>
+        <div class="form-group" id="size-group">
+          <label for="f-size">Print size</label>
+          <select id="f-size" name="size">
+            <option>Not sure yet</option>
+            <option>A4, £35</option>
+            <option>A3, £55</option>
+            <option>Larger than A3</option>
+          </select>
+        </div>
         <div class="form-group">
           <label for="f-msg">Message</label>
           <textarea id="f-msg" name="message" required placeholder="Tell me about your enquiry…"></textarea>
@@ -1270,6 +1426,7 @@ footer {
   <div class="footer-brand">Shayan Zadeh Photography</div>
   <ul class="footer-links">
     <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#prints">Prints</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Ask about a print</a></li>
   </ul>
@@ -1282,42 +1439,44 @@ footer {
 ═══════════════════════════ */
 const IMAGES = [
   // Home featured (indices 0–4)
-  { title:'The Moment It Looked Back',        full:'images/large/kite.webp',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', exif:'f/6.3 · 1/2000s · ISO 320 · 600mm',  desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
-  { title:'Already Home',                     full:'images/large/robinblossom.webp',species:'European Robin',      loc:'Marden Park',          time:'17:19', exif:'f/6.3 · 1/60s · ISO 2000 · 600mm',   desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
-  { title:'Ghost',                            full:'images/large/deer.webp',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', exif:'f/6.3 · 1/500s · ISO 5000 · 600mm',  desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
-  { title:'Surrey Gold',                      full:'images/large/wagtail.webp',     species:'Grey Wagtail',        loc:'Beddington Park',      time:'10:48', exif:'f/8.0 · 1/1000s · ISO 6400 · 600mm', desc:"I’d gone to Beddington Park hoping to find a Kingfisher along the stream. Found a Grey Wagtail instead. Sometimes the consolation prize is better." },
-  { title:'The Uninvited Guest',              full:'images/large/goose.webp',       species:'Egyptian Goose',      loc:'Sevenoaks Nature Reserve',time:'08:18', exif:'f/9.0 · 1/2000s · ISO 1600 · 840mm', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
+  { title:'The Moment It Looked Back',        full:'images/large/kite.webp',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
+  { title:'Already Home',                     full:'images/large/robinblossom.webp',species:'European Robin',      loc:'Marden Park',          time:'17:19', desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
+  { title:'Ghost',                            full:'images/large/deer.webp',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
+  { title:'Surrey Gold',                      full:'images/large/wagtail.webp',     species:'Grey Wagtail',        loc:'Beddington Park',      time:'10:48', desc:"I’d gone to Beddington Park hoping to find a Kingfisher along the stream. Found a Grey Wagtail instead. Sometimes the consolation prize is better." },
+  { title:'The Uninvited Guest',              full:'images/large/goose.webp',       species:'Egyptian Goose',      loc:'Sevenoaks Nature Reserve',time:'08:18', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
   // Portfolio grid (indices 5+)
-  { title:'The Moment It Looked Back',        full:'images/large/kite.webp',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', exif:'f/6.3 · 1/2000s · ISO 320 · 600mm',  desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
-  { title:'Still',                            full:'images/large/heron.webp',       species:'Grey Heron',          loc:"Blanchman’s Farm",     time:'13:05', exif:'f/6.3 · 1/2500s · ISO 5000 · 600mm', desc:"The heron had spotted me and retreated into cover. I got down low and waited for it to peek back out." },
-  { title:'Ghost',                            full:'images/large/deer.webp',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', exif:'f/6.3 · 1/500s · ISO 5000 · 600mm',  desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
-  { title:'Wrong Continent, Right Tree',      full:'images/large/parakeet.webp',    species:'Ring-necked Parakeet',loc:'Happy Valley',         time:'10:10', exif:'f/6.3 · 1/2000s · ISO 6400 · 435mm', desc:"It was hanging upside down because it had been shouting at another parakeet below." },
-  { title:'One White Eye',                    full:'images/large/duck.webp',        species:'Tufted Duck',         loc:"Hutchinson’s Bank",    time:'08:26', exif:'f/11.0 · 1/1250s · ISO 6400 · 840mm', desc:"I have a soft spot for this duck. The rain hitting the water made the shot — I almost didn’t notice it at first." },
-  { title:'Found Light',                      full:'images/large/bluetit.webp',     species:'Blue Tit',            loc:"Blanchman’s Farm",     time:'09:14', exif:'f/6.3 · 1/1000s · ISO 2500 · 600mm', desc:"The sun had just come up. I waited among busy bird activity for something to move into the light." },
-  { title:'Barely Touching',                  full:'images/large/coot.webp',        species:'Eurasian Coot',       loc:"Blanchman’s Farm",     time:'10:22', exif:'f/6.3 · 1/2000s · ISO 1000 · 226mm', desc:"A reaction shot I wasn’t quite ready for — hence why it isn’t completely sharp. The bird had other plans." },
-  { title:'The Uninvited Guest',              full:'images/large/goose.webp',       species:'Egyptian Goose',      loc:'Sevenoaks Nature Reserve',time:'08:18', exif:'f/9.0 · 1/2000s · ISO 1600 · 840mm', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
-  { title:'Can I Help You?',                  full:'images/large/robin.webp',       species:'European Robin',      loc:'Marden Park',          time:'09:18', exif:'f/6.3 · 1/1000s · ISO 800 · 600mm',  desc:"I had sat down to wait when this robin came over to greet me, then tilted its head sideways as if to ask whether I needed any help." },
-  { title:'Low and Fast',                     full:'images/large/egret.webp',       species:'Little Egret',        loc:"Blanchman’s Farm",     time:'07:38', exif:'f/6.3 · 1/2500s · ISO 1000 · 600mm', desc:"Shot as the sun was coming up. I watched the bird for a while before it finally gave me the right background." },
-  { title:'Already Home',                     full:'images/large/robinblossom.webp',species:'European Robin',      loc:'Marden Park',          time:'17:19', exif:'f/6.3 · 1/60s · ISO 2000 · 600mm',   desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
-  { title:'Overlooked',                       full:'images/large/sparrow.webp',     species:'House Sparrow',       loc:"Neighbour’s garden",   time:'12:25', exif:'f/6.3 · 1/1250s · ISO 1000 · 600mm', desc:"Taken in my neighbour’s garden. The bird had just bathed on a cold winter day and was sitting in the sun, warming itself up." },
-  { title:'Veteran',                          full:'images/large/heronpond.webp',   species:'Grey Heron',          loc:"Blanchman’s Farm",     time:'12:45', exif:'f/6.3 · 1/400s · ISO 500 · 600mm',   desc:"The same heron as in “Still”. After staying low and waiting, it finally came back out." },
-  { title:'White on White',                   full:'images/large/swan.webp',        species:'Mute Swan',           loc:'Surrey Hills AONB',    time:'05:50', exif:'f/6.3 · 1/500s · ISO 800 · 600mm',   desc:"Probably the first photo I took, looked at, and smiled. A cold and misty morning — totally worth it." },
-  { title:'Watching You Watch Me',            full:'images/large/roedeer.webp',     species:'Roe Deer',            loc:'Coulsdon Common',      time:'13:29', exif:'f/5.6 · 1/640s · ISO 6400 · 313mm',  desc:"Walking toward loud birdsong when the smallest movement caught the corner of my eye. I turned and came eye to eye with the deer." },
-  { title:'Just the Gull',                    full:'images/large/gull.webp',        species:'Herring Gull',        loc:'Beddington Farmlands', time:'12:43', exif:'f/6.3 · 1/2000s · ISO 2500 · 361mm', desc:"A quiet afternoon at Beddington Farmlands. The white bird against the yellow reeds in the background caught my eye." },
-  { title:'Neighbourhood Watch',              full:'images/large/squirrel.webp',    species:'Grey Squirrel',       loc:'Happy Valley',         time:'13:05', exif:'f/6.3 · 1/1250s · ISO 6400 · 600mm', desc:"Pure luck — I was following a blackbird when the squirrel’s movement against the bright background caught my eye instead." },
-  { title:'The Span',                         full:'images/large/kitewing.webp',    species:'Red Kite',            loc:"Farthing Downs",       time:'10:24', exif:'f/6.3 · 1/1600s · ISO 250 · 600mm',  desc:"Another shot through the office skylight. Very lucky." },
-  { title:'Robin Singing on Branch',          full:'images/large/robinbranch.webp', species:'European Robin',      loc:"Blanchman’s Farm",     time:'09:20', exif:'f/6.3 · 1/1000s · ISO 1000 · 600mm', desc:"The same morning as \"Found Light\" at Blanchman’s — the hedgerows were busy and this robin was making sure everyone knew it." },
-  { title:'Surrey Gold',                      full:'images/large/wagtail.webp',     species:'Grey Wagtail',        loc:'Beddington Park',      time:'10:48', exif:'f/8.0 · 1/1000s · ISO 6400 · 600mm', desc:"I’d gone to Beddington Park hoping to find a Kingfisher along the stream. Found a Grey Wagtail instead. Sometimes the consolation prize is better." },
-  { title:'The Quiet One',                    full:'images/large/cootreeds.webp',   species:'Eurasian Coot',       loc:'Surrey Hills',         time:'10:42', exif:'f/6.3 · 1/1000s · ISO 2500 · 211mm', desc:"I really like the sense of isolation from this one — the bird completely hidden away in its own small world amongst the reeds." },
-  { title:'Before I Knew What I Was Doing',   full:'images/large/bluetitreeds.webp',species:'Blue Tit',            loc:'Beddington Park',      time:'10:22', exif:'f/6.3 · 1/1000s · ISO 1600 · 600mm', desc:"Another unfruitful Kingfisher trip that turned into something else entirely. This is my favourite photograph — the first time I felt like an image told a story rather than just documented a bird." },
-  { title:'After Rain',                       full:'images/large/robinstump.webp',  species:'European Robin',      loc:'Knole Park, Kent',     time:'10:27', exif:'f/6.3 · 1/1250s · ISO 6400 · 600mm', desc:"Same trip to Knole Park as \"Ghost\". The sun had just come up and I’d been sitting in the cold waiting for small birds to come and take a seat." },
+  { title:'Already Home',                     full:'images/large/robinblossom.webp',species:'European Robin',      loc:'Marden Park',          time:'17:19', desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
+  { title:'Top Spot',                         full:'images/large/stonechat.webp', species:'Stonechat', loc:'Thursley Common', time:'06:04', desc:"I love how small it looks up there, and how little it seems to mind. Feathers fluffed, soft light behind it, the whole common to itself." },
+  { title:'Ghost',                            full:'images/large/deer.webp',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
+  { title:'Surrey Gold',                      full:'images/large/wagtail.webp',     species:'Grey Wagtail',        loc:'Beddington Park',      time:'10:48', desc:"I’d gone to Beddington Park hoping to find a Kingfisher along the stream. Found a Grey Wagtail instead. Sometimes the consolation prize is better." },
+  { title:'The Moment It Looked Back',        full:'images/large/kite.webp',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
+  { title:'Before I Knew What I Was Doing',   full:'images/large/bluetitreeds.webp',species:'Blue Tit',            loc:'Beddington Park',      time:'10:22', desc:"Another unfruitful Kingfisher trip that turned into something else entirely. This is my favourite photograph — the first time I felt like an image told a story rather than just documented a bird." },
+  { title:'Eye to Eye',                       full:'images/large/fox.webp', species:'Red Fox', loc:'Beddington Park', time:'10:44', desc:"There’s a second, when a fox looks straight at you, where you forget you’re holding a camera. Four minutes later I found the wagtail in “Surrey Gold”." },
+  { title:'Caught Looking',                   full:'images/large/muntjac.webp', species:'Muntjac Deer', loc:'Farmland near Harewoods', time:'05:21', desc:"I thought I was the one doing the watching. Those ears had other ideas." },
+  { title:'Robin Singing on Branch',          full:'images/large/robinbranch.webp', species:'European Robin',      loc:"Blanchman’s Farm",     time:'09:20', desc:"A morning at Blanchman’s — the hedgerows were busy and this robin was making sure everyone knew it." },
+  { title:'Still',                            full:'images/large/heron.webp',       species:'Grey Heron',          loc:"Blanchman’s Farm",     time:'13:05', desc:"The heron had spotted me and retreated into cover. I got down low and waited for it to peek back out." },
+  { title:'Low and Fast',                     full:'images/large/egret.webp',       species:'Little Egret',        loc:"Blanchman’s Farm",     time:'07:38', desc:"Shot as the sun was coming up. I watched the bird for a while before it finally gave me the right background." },
+  { title:'After Rain',                       full:'images/large/robinstump.webp',  species:'European Robin',      loc:'Knole Park, Kent',     time:'10:27', desc:"Same trip to Knole Park as \"Ghost\". The sun had just come up and I’d been sitting in the cold waiting for small birds to come and take a seat." },
+  { title:'Just the Gull',                    full:'images/large/gull.webp',        species:'Black-headed Gull',        loc:'Beddington Farmlands', time:'12:43', desc:"A quiet afternoon at Beddington Farmlands. The white bird against the yellow reeds in the background caught my eye." },
+  { title:'White on White',                   full:'images/large/swan.webp',        species:'Mute Swan',           loc:'Surrey Hills AONB',    time:'05:50', desc:"Probably the first photo I took, looked at, and smiled. A cold and misty morning — totally worth it." },
+  { title:'Mirror',                           full:'images/large/grebe.webp', species:'Little Grebe', loc:'Thursley Common', time:'06:42', desc:"Some mornings ask you to be quiet. Just a little grebe, its reflection, and me trying not to breathe too loudly." },
+  { title:'Neighbourhood Watch',              full:'images/large/squirrel.webp',    species:'Grey Squirrel',       loc:'Happy Valley',         time:'13:05', desc:"Pure luck — I was following a blackbird when the squirrel’s movement against the bright background caught my eye instead." },
+  { title:'Small Wonder',                     full:'images/large/longtailedtit.webp', species:'Long-tailed Tit', loc:'Staines Reservoir', time:'08:07', desc:"They hardly ever sit still, so a moment like this feels like a gift. A few grams of bird, mostly tail, and completely sure of itself." },
+  { title:'Veteran',                          full:'images/large/heronpond.webp',   species:'Grey Heron',          loc:"Blanchman’s Farm",     time:'12:45', desc:"The same heron as in “Still”. After staying low and waiting, it finally came back out." },
+  { title:'Open Wide',                        full:'images/large/cootchick.webp', species:'Eurasian Coot', loc:'Holmethorpe, Redhill', time:'06:02', desc:"Coots are easy to walk past. Then you see one being this gentle with its chick, and you don’t walk past them again." },
+  { title:'Camo',                             full:'images/large/greenfinch.webp', species:'Greenfinch', loc:'Beddington Farmlands', time:'08:16', desc:"I have a soft spot for birds that think they’re hidden. This one had the colour just right, and crumbs all over its beak." },
+  { title:'Eel for Breakfast',                full:'images/large/cormorant.webp', species:'Cormorant', loc:'Pitsford Lake', time:'08:03', desc:"I couldn’t tell you who I was rooting for. The cormorant had its breakfast, but the eel had tied itself in a knot and wasn’t finished arguing." },
+  { title:'Watching You Watch Me',            full:'images/large/roedeer.webp',     species:'Roe Deer',            loc:'Coulsdon Common',      time:'13:29', desc:"Walking toward loud birdsong when the smallest movement caught the corner of my eye. I turned and came eye to eye with the deer." },
+  { title:'Wrong Continent, Right Tree',      full:'images/large/parakeet.webp',    species:'Ring-necked Parakeet',loc:'Happy Valley',         time:'10:10', desc:"It was hanging upside down because it had been shouting at another parakeet below." },
+  { title:'The Uninvited Guest',              full:'images/large/goose.webp',       species:'Egyptian Goose',      loc:'Sevenoaks Nature Reserve',time:'08:18', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
+  { title:'Out of the Dark',                  full:'images/large/robinwoodland.webp', species:'Juvenile European Robin', loc:'Beddington Farmlands', time:'16:22', desc:"Everything around it was in shadow, and this young robin had found the one patch of light. No red breast yet, just a lot of fluff and a very serious face." },
 ];
 
 /* ═══════════════════════════
    NAVIGATION
 ═══════════════════════════ */
 // Each page and photo has its own address: #portfolio, #portfolio/ghost
-const PAGES = { home:'', portfolio:'Portfolio', about:'About', contact:'Contact' };
+const PAGES = { home:'', portfolio:'Portfolio', prints:'Prints', about:'About', contact:'Contact' };
 const SITE_TITLE = document.title;
 const calmMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 let currentPage = 'home';
@@ -1392,6 +1551,10 @@ const navEl = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   navEl.classList.toggle('scrolled', window.scrollY > 50);
 }, { passive:true });
+
+/* Caption for the opening photo picked in the head */
+document.querySelector('.hero-cam-desktop').textContent = hero.wide[1];
+document.querySelector('.hero-cam-mobile').textContent  = hero.phone[1];
 
 /* Hero parallax on scroll */
 const pBg = document.getElementById('parallax-bg');
@@ -1571,7 +1734,7 @@ function renderLb() {
   zoom.hidden = false;
   fail.hidden = true;
   lbImg.style.opacity = '0';
-  lbImg.alt = `${d.species}, ${d.loc}`;
+  lbImg.alt = [d.species, d.loc].filter(Boolean).join(', ');
   // A blank of the same shape holds the space until the photo arrives
   lbImg.src = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='${Math.min(2200, 2200 * ratio)}' height='${Math.min(2200, 2200 / ratio)}'/>`;
   const full = new Image();
@@ -1586,7 +1749,7 @@ function renderLb() {
   document.getElementById('lb-tag').textContent     = d.species;
   document.getElementById('lb-title').textContent   = d.title;
   document.getElementById('lb-desc').textContent    = d.desc;
-  document.getElementById('lb-exif').textContent    = `${d.loc}, ${d.time} · ${d.exif}`;
+  document.getElementById('lb-exif').textContent    = [d.loc, d.time].filter(Boolean).join(', ');
   document.getElementById('lb-counter').textContent = `${lbIdx+1} / ${lbSet.length}`;
   showSimilar(d);
   lb.scrollTop = 0;
@@ -1595,12 +1758,12 @@ function renderLb() {
 }
 
 /* Similar photos: same animal first, then the same kind, then the same place */
-const KINDS = [/Robin|Tit|Sparrow|Wagtail/, /Heron|Egret|Swan|Duck|Coot|Goose|Gull/, /Deer|Squirrel/];
+const KINDS = [/Robin|Tit|Sparrow|Wagtail|Greenfinch|Stonechat/, /Heron|Egret|Swan|Duck|Coot|Goose|Gull|Cormorant|Grebe/, /Deer|Squirrel|Fox/];
 function likeness(a, b) {
   const animal = d => d.species.split(' ').pop();
   return (animal(a) === animal(b) ? 4 : 0)
     + (KINDS.some(k => k.test(a.species) && k.test(b.species)) ? 2 : 0)
-    + (a.loc === b.loc ? 1 : 0);
+    + (a.loc && a.loc === b.loc ? 1 : 0);
 }
 function showSimilar(d) {
   const similar = allPhotos.filter(o => o.title !== d.title && likeness(d, o))
@@ -1716,7 +1879,15 @@ const msg  = document.getElementById('f-msg');
 const err  = document.getElementById('form-error');
 const sent = document.getElementById('form-success');
 let enquiryPhoto = null;  // title of the photo being asked about
+const type = document.getElementById('f-type');
+const size = document.getElementById('f-size');
 let autoText = '';        // the message we filled in, so typed text is never overwritten
+
+/* Print size is only asked, and only sent, for print enquiries */
+function showSize() {
+  size.disabled = document.getElementById('size-group').hidden = type.value !== 'print';
+}
+type.addEventListener('change', showSize);
 
 function setEnquiryPhoto(title) {
   enquiryPhoto = title;
@@ -1737,9 +1908,10 @@ function enquireFromLb() {
   const { title } = lbSet[lbIdx];
   const typed = msg.value.trim();
   newMessage();
-  document.getElementById('f-type').value = 'print';
+  type.value = 'print';
+  showSize();
   if (!typed || typed === autoText) {
-    msg.value = autoText = `I’m interested in a print of “${title}”. Could you let me know the available sizes and pricing?`;
+    msg.value = autoText = `I’d like to buy a print of “${title}”.`;
   } else if (!typed.includes(`“${title}”`)) {
     msg.value = `${typed}\n\nI’d also like to ask about “${title}”.`;
   }
@@ -1766,6 +1938,8 @@ function restoreDraft() {
   try { draft = JSON.parse(sessionStorage.getItem('enquiry')); } catch {}
   if (!draft) return;
   ['name','email','enquiry','message'].forEach(k => { form.elements[k].value = draft[k]; });
+  if (draft.size) size.value = draft.size;
+  showSize();
   autoText = draft.autoText;
   setEnquiryPhoto(draft.photo);
 }
@@ -1774,7 +1948,7 @@ restoreDraft();
 
 function showFormError(canRetry, data) {
   const mail = document.createElement('a');
-  mail.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(data.message)}`;
+  mail.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(data.message + (data.size ? `\n\nPrint size: ${data.size}` : ''))}`;
   mail.textContent = CONTACT_EMAIL;
   err.replaceChildren(
     canRetry ? "Your message wasn’t sent. It’s still in the form, so you can try again, or email "
@@ -1801,6 +1975,7 @@ async function submitForm(e) {
     if (!res.ok || !(await res.json()).success) throw new Error('Form service refused the message');
     document.getElementById('sent-title').textContent = enquiryPhoto ? `Thank you. I’ve got your message about “${enquiryPhoto}”.` : "Thank you. I’ve got your message.";
     form.reset();
+    showSize();
     autoText = '';
     setEnquiryPhoto(null);
     try { sessionStorage.removeItem('enquiry'); } catch {}
