@@ -291,6 +291,25 @@ footer {
 #lb-fail { padding:64px 24px; text-align:center; }
 #lb-fail p { margin-bottom:16px; }
 
+/* Framed preview: pale wall, black frame, white mount */
+.lb-photo { max-width:100%; }
+#lightbox.framed:not(.zoomed) .lb-photo { background:linear-gradient(#DEDAD1,#CBC6BB); padding:clamp(20px,4vmin,44px); }
+#lightbox.framed:not(.zoomed) #lb-img {
+  max-width:100%; max-height:50vh;
+  padding:clamp(14px,4vmin,40px); background:#FAF8F3;
+  border:clamp(7px,1.3vmin,12px) solid #1B1916;
+  box-shadow:0 14px 26px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.3);
+}
+#lb-frame-note { font-size:13px; color:var(--text-3); margin-top:10px; }
+.lb-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+
+/* Similar photos */
+#lb-more h2 { font-family:'EB Garamond',serif; font-weight:400; font-size:19px; margin-bottom:10px; }
+.more-row { display:flex; gap:10px; }
+.more-row button { background:none; border:none; padding:0; cursor:pointer; }
+.more-row img { display:block; height:92px; width:auto; max-width:132px; object-fit:cover; transition:opacity .25s; }
+.more-row button:hover img { opacity:.75; }
+
 /* Enlarged: the photo fills the screen and scrolls */
 #lightbox.zoomed .lb-photo { position:fixed; inset:0; z-index:3; overflow:auto; background:#080E08; }
 #lightbox.zoomed #lb-zoom { width:max(100vw, calc(100vh * var(--r))); cursor:zoom-out; }
@@ -300,6 +319,10 @@ footer {
 @media (min-width:901px) {
   .lb-body.tall { flex-direction:row; justify-content:center; gap:48px; max-width:calc(100vw - 220px); }
   .lb-body.tall #lb-img { max-width:52vw; max-height:calc(100vh - 130px); }
+  #lightbox.framed:not(.zoomed) .tall #lb-img { max-height:calc(100vh - 220px); }
+  #lb-more { margin-left:auto; }
+  .tall #lb-more { margin-left:0; }
+  .tall .lb-hint { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); }
   .lb-body.tall .lb-meta { width:360px; flex:none; flex-direction:column; align-items:flex-start; margin:0; }
 }
 .lb-meta {
@@ -332,9 +355,8 @@ footer {
   font-family:'Space Mono',monospace; font-size:12px;
   color:var(--text-3); line-height:1.7; margin-top:10px;
 }
-#lb-enquire { margin-top:18px; }
 .lb-hint {
-  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  margin-top:18px;
   font-family:'Montserrat',sans-serif; font-size:11px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--text-3);
   white-space:nowrap;
@@ -783,13 +805,15 @@ footer {
 
   /* arrows in the bottom corners, clear of the photo and its title */
   #lightbox { padding:80px 0 96px; align-items:safe center; }
-  .lb-nav { position:fixed; top:auto; bottom:14px; transform:none; background:var(--scrim); }
+  .lb-nav { position:fixed; z-index:2; top:auto; bottom:14px; transform:none; background:var(--scrim); }
   .lb-prev { left:8px; }
   .lb-next { right:8px; }
   #lb-img { max-width:96vw; max-height:40vh; }
+  #lightbox.framed:not(.zoomed) #lb-img { max-height:40vh; }
   .lb-body, .lb-meta { max-width:96vw; }
-  .lb-meta-right { position:fixed; left:0; right:0; bottom:44px; align-items:center; pointer-events:none; }
-  .lb-hint { position:fixed; bottom:20px; letter-spacing:.04em; }
+  .lb-meta-right { position:fixed; z-index:1; left:0; right:0; bottom:0; height:84px; padding-top:18px; align-items:center; background:#080E08; }
+  .lb-hint { position:fixed; z-index:2; bottom:20px; left:50%; transform:translateX(-50%); letter-spacing:.04em; }
+  #lb-more { width:100%; margin-top:14px; }
   .hint-keys { display:none; }
 
   .hero-bg-img {
@@ -840,16 +864,24 @@ footer {
         <div id="lb-tag"></div>
         <div id="lb-title"></div>
         <div id="lb-desc"></div>
-        <button id="lb-enquire" class="btn btn-solid" onclick="enquireFromLb()">Ask about this print</button>
+        <div class="lb-actions">
+          <button id="lb-enquire" class="btn btn-solid" onclick="enquireFromLb()">Ask about this print</button>
+          <button id="lb-frame" class="btn btn-outline" onclick="toggleFrame()">See it framed</button>
+        </div>
+        <div id="lb-frame-note" hidden>Framed preview only, not to scale.</div>
         <div id="lb-exif"></div>
+      </div>
+      <div id="lb-more">
+        <h2>More like this</h2>
+        <div class="more-row"></div>
       </div>
       <div class="lb-meta-right">
         <div id="lb-counter" aria-live="polite"></div>
       </div>
     </div>
+    <div class="lb-hint"><span class="hint-keys">← → to browse &nbsp;·&nbsp; Esc to close &nbsp;·&nbsp; </span>Select photo to enlarge</div>
   </div>
   <button class="lb-nav lb-next" onclick="lbStep(1)" aria-label="Next">&#8594;</button>
-  <div class="lb-hint"><span class="hint-keys">← → to browse &nbsp;·&nbsp; Esc to close &nbsp;·&nbsp; </span>Select photo to enlarge</div>
 </div>
 
 <!-- ══ NAV ══ -->
@@ -1342,14 +1374,14 @@ let jumpToForm = false; // set when arriving at the form from a photo
 const overlay = document.getElementById('page-overlay');
 
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const photosOn = page => page === 'home' ? IMAGES.slice(0,5) : page === 'portfolio' ? IMAGES.slice(5) : [];
+const allPhotos = IMAGES.slice(5); // the first five repeat on the home page
 
 function readHash() {
   const [p, photo] = location.hash.slice(1).split('/');
   const page = Object.hasOwn(PAGES, p) ? p : 'home';
   const find = set => photo ? set.findIndex(d => slug(d.title) === photo) : -1;
-  const all  = photosOn(page);
-  const set  = page === 'portfolio' ? all.filter(inFilter) : all;
+  const all  = page === 'home' || page === 'portfolio' ? allPhotos : [];
+  const set  = page === 'home' ? IMAGES.slice(0,5) : all.filter(inFilter);
   // A link to a photo outside the current filter still opens, among all photos
   return find(set) < 0 ? { page, set:all, idx:find(all) } : { page, set, idx:find(set) };
 }
@@ -1528,7 +1560,45 @@ function renderLb() {
   document.getElementById('lb-desc').textContent    = d.desc;
   document.getElementById('lb-exif').textContent    = `${d.loc}, ${d.time} · ${d.exif}`;
   document.getElementById('lb-counter').textContent = `${lbIdx+1} / ${lbSet.length}`;
+  showSimilar(d);
+  lb.scrollTop = 0;
   if (lbOpen) updateTitle();
+}
+
+/* Similar photos: same animal first, then the same kind, then the same place */
+const KINDS = [/Robin|Tit|Sparrow|Wagtail/, /Heron|Egret|Swan|Duck|Coot|Goose|Gull/, /Deer|Squirrel/];
+function likeness(a, b) {
+  const animal = d => d.species.split(' ').pop();
+  return (animal(a) === animal(b) ? 4 : 0)
+    + (KINDS.some(k => k.test(a.species) && k.test(b.species)) ? 2 : 0)
+    + (a.loc === b.loc ? 1 : 0);
+}
+function showSimilar(d) {
+  const similar = allPhotos.filter(o => o.title !== d.title && likeness(d, o))
+    .sort((a, b) => likeness(d, b) - likeness(d, a)).slice(0, 3);
+  lb.querySelector('.more-row').replaceChildren(...similar.map(o => {
+    const btn = document.createElement('button');
+    const img = document.createElement('img');
+    img.src = cardFor(o).querySelector('img').getAttribute('src');
+    img.alt = `${o.title}, ${o.species}`;
+    btn.title = o.title;
+    btn.onclick = () => openSimilar(o);
+    btn.append(img);
+    return btn;
+  }));
+}
+function openSimilar(o) {
+  if (!lbSet.some(d => d.title === o.title)) lbSet = allPhotos;
+  lbIdx = lbSet.findIndex(d => d.title === o.title);
+  history.replaceState(null, '', `#${currentPage}/${slug(o.title)}`);
+  renderLb();
+  document.getElementById('lb-zoom').focus({ preventScroll:true });
+}
+function toggleFrame() {
+  const on = lb.classList.toggle('framed');
+  document.getElementById('lb-frame').textContent = on ? 'Remove frame' : 'See it framed';
+  document.getElementById('lb-frame-note').hidden = !on;
+  lb.scrollTop = 0;
 }
 function setZoom(on) {
   lb.classList.toggle('zoomed', on);
