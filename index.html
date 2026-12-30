@@ -50,7 +50,6 @@
   --line:       rgba(245,239,224,.06);
   --line-strong:rgba(245,239,224,.16);
   --gold-line:  rgba(200,168,75,.35);
-  --moss-line:  rgba(61,92,56,.4);
   --panel:   rgba(28,43,26,.5);
   --scrim:   rgba(14,26,13,.95);
   --nav-h:   64px;
@@ -92,7 +91,7 @@ h1:focus { outline:none; } /* focused by script on page change, not a control */
   padding: 0 var(--gutter);
   transition: background .4s, box-shadow .4s;
 }
-#nav.scrolled {
+#nav.scrolled, #nav:has([aria-expanded="true"]) {
   background: var(--deep);
   box-shadow: 0 1px 0 rgba(200,168,75,.08);
 }
@@ -144,7 +143,7 @@ h1:focus { outline:none; } /* focused by script on page change, not a control */
 /* Mobile nav drawer */
 #nav-drawer {
   display: none; position:fixed; top: var(--nav-h); left:0; right:0;
-  background: var(--scrim);
+  background: var(--deep);
   padding: 24px var(--gutter) 32px;
   border-bottom: 1px solid var(--gold-line);
   z-index: 999;
@@ -206,7 +205,7 @@ h1:focus { outline:none; } /* focused by script on page change, not a control */
   font-size: clamp(32px,4.5vw,52px); font-weight:400;
   line-height: 1.1; color: var(--cream);
 }
-.section-title em { color: var(--gold); font-style: italic; }
+.section-title em { font-style: italic; }
 
 .btn {
   display: inline-flex; align-items:center; min-height:44px; text-decoration:none;
@@ -486,11 +485,9 @@ footer {
   min-height:44px; display:flex; align-items:center; gap:10px; transition:color .25s;
 }
 .view-all::after {
-  content:''; width:44px; height:1px; background:currentColor;
-  transform:scaleX(.55); transform-origin:left; transition:transform .3s var(--ease);
+  content:''; width:24px; height:1px; background:currentColor;
 }
 .view-all:hover { color:var(--gold); }
-.view-all:hover::after { transform:none; }
 
 /* Gallery: rows of equal height, every photo in its own proportions.
    --r is the photo's width / height, --h the row height to aim for. */
@@ -525,7 +522,7 @@ footer {
   font-size:clamp(40px,6vw,72px); font-weight:400;
   line-height:1; color:var(--cream);
 }
-.port-title em { color:var(--gold); font-style:italic; }
+.port-title em { font-style:italic; }
 .port-desc { font-size:16px; color:var(--text-2); line-height:1.85; }
 .port-desc p { text-wrap:pretty; }
 .port-desc p + p { margin-top:14px; }
@@ -576,13 +573,15 @@ footer {
     radial-gradient(ellipse 40% 50% at 10% 70%, rgba(200,168,75,.04) 0%, transparent 55%);
   pointer-events:none;
 }
-.about-hero-inner { position:relative; z-index:1; max-width:680px; }
+.about-hero-inner { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:40px clamp(32px,6vw,96px); }
+.about-hero-inner > div { max-width:680px; }
+.about-hero-inner img { width:clamp(260px,28vw,400px); height:auto; flex:none; }
 .about-hero-title {
   font-family:'EB Garamond',serif;
   font-size:clamp(44px,7vw,84px); font-weight:400; line-height:.95;
   margin-bottom:28px;
 }
-.about-hero-title em { color:var(--gold); font-style:italic; }
+.about-hero-title em { font-style:italic; }
 .about-hero-intro {
   font-family:'EB Garamond',serif; font-style:italic;
   font-size:clamp(16px,2vw,21px); color:var(--text-2);
@@ -611,7 +610,7 @@ footer {
   font-family:'EB Garamond',serif; font-size:clamp(26px,3vw,36px);
   font-weight:400; margin-bottom:28px;
 }
-.about-story h2 em { color:var(--gold); font-style:italic; }
+.about-story h2 em { font-style:italic; }
 .about-story p {
   max-width:36em; text-wrap:pretty;
   font-size:16px; color:var(--text-2);
@@ -662,7 +661,7 @@ footer {
   font-size:clamp(44px,6vw,72px); font-weight:400; line-height:.95;
   margin-bottom:36px;
 }
-.contact-title em { color:var(--gold); font-style:italic; display:block; }
+.contact-title em { font-style:italic; display:block; }
 .contact-intro {
   font-size:16px; color:var(--text-2);
   line-height:1.85; margin-bottom:40px; max-width:380px;
@@ -676,7 +675,7 @@ footer {
   font-family:'EB Garamond',serif; font-size:19px;
   color:var(--cream);
 }
-.c-val a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; transition:color .2s; }
+.c-val a { display:inline-flex; align-items:center; min-height:44px; margin:-10px 0; text-decoration:none; transition:color .2s; }
 .c-val a:hover { color:var(--gold); }
 .contact-tagline {
   font-family:'EB Garamond',serif; font-style:italic;
@@ -691,7 +690,7 @@ footer {
   font-family:'EB Garamond',serif; font-size:clamp(26px,3vw,36px);
   font-weight:400; color:var(--cream); margin-bottom:36px;
 }
-.contact-form-title em { color:var(--gold); font-style:italic; }
+.contact-form-title em { font-style:italic; }
 
 .enquiry-photo { display:flex; align-items:center; gap:18px; margin-bottom:28px; }
 .enquiry-photo[hidden] { display:none; }
@@ -785,6 +784,10 @@ footer {
   .gallery { --h:170px; gap:24px 12px; }
   .port-grid::after { content:none; }
   .photo-title { font-size:17px; }
+  .filter-btn { padding:10px 8px; letter-spacing:.06em; }
+  .about-portrait { max-width:none; }
+  .about-hero-inner { flex-direction:column; align-items:stretch; }
+  .about-hero-inner img { width:100%; }
   .about-kit { grid-template-columns:1fr; }
 
   #lb-img { max-width:96vw; max-height:40vh; }
@@ -950,10 +953,10 @@ footer {
         <span class="photo-title">Ghost</span>
         <span class="photo-species">Fallow Deer</span>
       </a>
-      <a class="photo-card feat-card photo-reveal rd2" style="--r:2.350" href="#home/still">
-        <span class="photo-frame"><img src="images/small/heron.webp" srcset="images/small/heron.webp 1129w, images/large/heron.webp 2200w" sizes="(max-width:600px) 95vw, 63vw" alt="" loading="lazy"></span>
-        <span class="photo-title">Still</span>
-        <span class="photo-species">Grey Heron</span>
+      <a class="photo-card feat-card photo-reveal rd2" style="--r:2.350" href="#home/surrey-gold">
+        <span class="photo-frame"><img src="images/small/wagtail.webp" srcset="images/small/wagtail.webp 1129w, images/large/wagtail.webp 2200w" sizes="(max-width:600px) 95vw, 63vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Surrey Gold</span>
+        <span class="photo-species">Grey Wagtail</span>
       </a>
       <a class="photo-card feat-card photo-reveal rd3" style="--r:1.334" href="#home/the-uninvited-guest">
         <span class="photo-frame"><img src="images/small/goose.webp" srcset="images/small/goose.webp 640w, images/large/goose.webp 2200w" sizes="(max-width:600px) 95vw, 36vw" alt="" loading="lazy"></span>
@@ -961,6 +964,7 @@ footer {
         <span class="photo-species">Egyptian Goose</span>
       </a>
     </div>
+    <a href="#portfolio" class="btn btn-solid" style="margin-top:40px;">See all 23 photographs</a>
   </section>
 
 </div>
@@ -1115,12 +1119,15 @@ footer {
 
   <div class="about-hero">
     <div class="about-hero-inner">
+      <div>
       <h1 class="about-hero-title">
         Through the<br>office <em>skylight</em>
       </h1>
       <p class="about-hero-intro">
-        That’s how I photographed the red kite on the home page. I’d tracked it in the distance towards Botley Hill, and it was a long wait before it came close enough.
+        That’s how I photographed this red kite. I’d tracked it in the distance towards Botley Hill, and it was a long wait before it came close enough.
       </p>
+      </div>
+      <img src="images/small/kite.webp" srcset="images/small/kite.webp 640w, images/large/kite.webp 1760w" sizes="(max-width:600px) 90vw, 400px" width="1760" height="2200" alt="A red kite in flight, wings spread, looking down">
     </div>
   </div>
 
@@ -1232,8 +1239,8 @@ footer {
         <div class="form-group">
           <label for="f-type">Enquiry type</label>
           <select id="f-type" name="enquiry">
-            <option value="general">General enquiry</option>
             <option value="print">Buying a print</option>
+            <option value="general">General enquiry</option>
             <option value="licensing">Image licensing</option>
             <option value="press">Press and editorial</option>
           </select>
@@ -1278,7 +1285,7 @@ const IMAGES = [
   { title:'The Moment It Looked Back',        full:'images/large/kite.webp',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', exif:'f/6.3 · 1/2000s · ISO 320 · 600mm',  desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
   { title:'Already Home',                     full:'images/large/robinblossom.webp',species:'European Robin',      loc:'Marden Park',          time:'17:19', exif:'f/6.3 · 1/60s · ISO 2000 · 600mm',   desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
   { title:'Ghost',                            full:'images/large/deer.webp',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', exif:'f/6.3 · 1/500s · ISO 5000 · 600mm',  desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
-  { title:'Still',                            full:'images/large/heron.webp',       species:'Grey Heron',          loc:"Blanchman’s Farm",     time:'13:05', exif:'f/6.3 · 1/2500s · ISO 5000 · 600mm', desc:"The heron had spotted me and retreated into cover. I got down low and waited for it to peek back out." },
+  { title:'Surrey Gold',                      full:'images/large/wagtail.webp',     species:'Grey Wagtail',        loc:'Beddington Park',      time:'10:48', exif:'f/8.0 · 1/1000s · ISO 6400 · 600mm', desc:"I’d gone to Beddington Park hoping to find a Kingfisher along the stream. Found a Grey Wagtail instead. Sometimes the consolation prize is better." },
   { title:'The Uninvited Guest',              full:'images/large/goose.webp',       species:'Egyptian Goose',      loc:'Sevenoaks Nature Reserve',time:'08:18', exif:'f/9.0 · 1/2000s · ISO 1600 · 840mm', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
   // Portfolio grid (indices 5+)
   { title:'The Moment It Looked Back',        full:'images/large/kite.webp',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', exif:'f/6.3 · 1/2000s · ISO 320 · 600mm',  desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
