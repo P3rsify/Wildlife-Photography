@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shayan Zadeh Photography — Still. Wild. True.</title>
-<meta name="description" content="Wildlife photography from the Surrey Hills AONB and surrounding countryside. Prints available. Canon 7D Mark II and R7 · Sigma 150–600mm.">
+<meta name="description" content="Wildlife photography from the Surrey Hills AONB and surrounding countryside. Prints available.">
 
 <!-- Open Graph -->
 <meta property="og:type"        content="website">
@@ -34,13 +34,13 @@ const HEROES = {
   wide: [
     ['hero-wagtail',   '“Surrey Gold”, a grey wagtail at Beddington Park'],
     ['hero-heron',     '“Still”, a grey heron at Blanchman’s Farm'],
-    ['hero-fox',       '“Eye to Eye”, a red fox'],
+    ['hero-fox',       '“Eye to Eye”, a red fox at Beddington Park'],
   ],
   phone: [
     ['hero-deer',      '“Ghost”, a fallow deer at Knole Park, Kent'],
-    ['hero-robin',     '“Out of the Dark”, a juvenile robin'],
+    ['hero-robin',     '“Out of the Dark”, a juvenile robin at Beddington Farmlands'],
     ['hero-bluetit',   '“Before I Knew What I Was Doing”, a blue tit at Beddington Park'],
-    ['hero-stonechat', '“Top Spot”, a stonechat'],
+    ['hero-stonechat', '“Top Spot”, a stonechat at Thursley Common'],
   ],
 };
 const hero = {};
@@ -60,7 +60,7 @@ document.head.append(Object.assign(document.createElement('link'), { rel:'preloa
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 
 /* ═══════════════════════════
@@ -283,12 +283,13 @@ footer {
   display:none; align-items:safe center; justify-content:center;
   opacity:0; transition: opacity .35s var(--ease);
   overflow-y:auto; padding: 80px 0 44px;
+  --ph:max(45vh, min(58vh, 100vh - 370px)); /* photo height, leaves room for the prices below */
 }
 #lightbox.open { display:flex; }
 #lightbox.visible { opacity:1; }
 
 .lb-close {
-  position:fixed; top:24px; right:28px; z-index:4;
+  position:fixed; top:24px; right:24px; z-index:4;
   display:flex; align-items:center; gap:8px;
   background:#080E08; border:1px solid var(--line-strong); cursor:pointer;
   font-family:'Montserrat',sans-serif; font-size:12px;
@@ -299,7 +300,7 @@ footer {
 .lb-close:hover { border-color:var(--gold); color:var(--cream); }
 
 .lb-nav {
-  position:absolute; top:50%; transform:translateY(-50%);
+  position:fixed; top:50%; transform:translateY(-50%);
   background:rgba(14,26,13,.55); border:1px solid var(--line-strong);
   color:var(--text-2); cursor:pointer;
   padding:18px;
@@ -316,7 +317,7 @@ footer {
 #lb-zoom { display:block; background:none; border:none; padding:0; cursor:zoom-in; }
 #lb-img {
   max-width:min(88vw, 100vw - 184px);
-  max-height:max(45vh, min(62vh, 100vh - 330px)); /* leaves room for the print button below */
+  max-height:var(--ph);
   object-fit:contain; display:block;
   transition: opacity .35s;
 }
@@ -341,8 +342,10 @@ footer {
   box-shadow:0 14px 26px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.3);
 }
 #lb-price { font-size:13px; color:var(--text-2); margin-top:10px; }
+#lb-price span, .nowrap { white-space:nowrap; }
 #lb-frame-note { font-size:13px; color:var(--text-3); margin-top:10px; }
-.lb-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.lb-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.lb-actions .btn { padding:14px 20px; }
 
 /* Similar photos */
 #lb-more h2 { font-family:'EB Garamond',serif; font-weight:400; font-size:19px; margin-bottom:10px; }
@@ -359,19 +362,23 @@ footer {
 /* Tall photos on wide screens: story beside the photo */
 @media (min-width:1181px) {
   .lb-body.tall { flex-direction:row; justify-content:center; gap:48px; max-width:calc(100vw - 220px); }
-  .lb-body.tall #lb-img { max-width:52vw; max-height:calc(100vh - 130px); }
+  .lb-body.tall #lb-img { max-width:min(52vw, 100vw - 660px); max-height:calc(100vh - 130px); }
   #lightbox.framed:not(.zoomed) .tall #lb-img { max-height:calc(100vh - 220px); }
-  #lb-more { margin-left:auto; }
-  .tall #lb-more { margin-left:0; }
   .tall .lb-hint { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); }
-  .lb-body.tall .lb-meta { width:360px; flex:none; flex-direction:column; align-items:flex-start; margin:0; }
+  .lb-body.tall .lb-meta { width:392px; flex:none; flex-direction:column; align-items:flex-start; margin:0; }
 }
 .lb-meta {
   width:100%; max-width:88vw;
-  display:flex; justify-content:space-between; align-items:flex-end;
-  flex-wrap:wrap; gap:12px; margin-top:18px;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  flex-wrap:wrap; gap:20px 48px; margin-top:22px;
 }
-#lb-tag { font-size:14px; color:var(--text-2); }
+@media (min-width:1181px) {
+  /* as wide as the photo above it */
+  .lb-body:not(.tall) .lb-meta { max-width:clamp(880px, var(--ph) * var(--r), 100vw - 184px); }
+  .lb-body:not(.tall) .lb-meta-left { flex:1; }
+  .lb-meta-right { position:fixed; top:24px; left:24px; min-height:44px; justify-content:center; }
+}
+#lb-tag { font-size:14px; color:var(--text-2); margin-top:4px; }
 #lb-title {
   font-family:'EB Garamond',serif; font-size:30px; line-height:1.2;
   font-style:italic; font-weight:400; color:var(--cream);
@@ -380,18 +387,14 @@ footer {
   display:flex; flex-direction:column; align-items:flex-end; gap:6px;
 }
 #lb-counter {
-  font-family:'Space Mono',monospace; font-size:11px;
-  letter-spacing:.14em; color:var(--text-3);
+  font-size:13px; font-variant-numeric:tabular-nums; color:var(--text-2);
 }
 #lb-desc {
   font-family:'EB Garamond',serif; font-style:italic;
   font-size:19px; color:var(--cream);
-  line-height:1.5; margin-top:6px; max-width:560px;
+  line-height:1.5; margin-top:12px; max-width:560px;
 }
-#lb-exif {
-  font-family:'Space Mono',monospace; font-size:12px;
-  color:var(--text-3); line-height:1.7; margin-top:10px;
-}
+#lb-place { font-size:13px; color:var(--text-3); }
 .lb-hint {
   margin-top:18px;
   font-size:13px; color:var(--text-3);
@@ -495,16 +498,14 @@ footer {
 /* ═══════════════════════════
    HOME — STATEMENT
 ═══════════════════════════ */
-.statement {
-  padding: clamp(64px,8vw,100px) var(--gutter);
-  display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,6vw,96px);
-  align-items:center;
-  border-bottom:1px solid var(--line);
-}
+.split { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--line); }
+.split-photo { position:relative; min-height:44vw; }
+.split-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--at,50% 50%); }
+.split-text { align-self:center; padding:clamp(40px,5vw,72px) var(--gutter); }
 .statement-quote {
   font-family:'EB Garamond',serif; font-style:italic;
   font-size:clamp(24px,3.2vw,40px); font-weight:400;
-  color:var(--cream); line-height:1.35; letter-spacing:.01em;
+  color:var(--cream); line-height:1.35; letter-spacing:.01em; margin-bottom:32px; text-wrap:balance;
 }
 .statement-quote em { color:var(--gold); }
 .statement-body p {
@@ -516,7 +517,7 @@ footer {
 /* ═══════════════════════════
    HOME — SELECTED WORK
 ═══════════════════════════ */
-.selected { padding: clamp(64px,8vw,100px) var(--gutter); }
+.selected { padding: clamp(56px,6vw,80px) var(--gutter); }
 .selected-header {
   display:flex; justify-content:space-between; align-items:flex-end;
   margin-bottom:40px; flex-wrap:wrap; gap:16px;
@@ -534,11 +535,14 @@ footer {
 
 /* Gallery: rows of equal height, every photo in its own proportions.
    --r is the photo's width / height, --h the row height to aim for. */
+/* Always a row of three and a row of two */
+.featured-grid { --h:20vw !important; }
 .gallery { --h:300px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:32px 12px; }
 .photo-card {
   flex:calc(var(--r) * 10) 1 calc(var(--r) * var(--h)); min-width:0;
   text-decoration:none; color:var(--cream);
 }
+.only-phone { display:none; }
 .photo-frame { display:block; overflow:hidden; aspect-ratio:var(--r); margin-bottom:10px; }
 .photo-frame img { width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
 .photo-card:hover img { transform:scale(1.02); }
@@ -555,7 +559,7 @@ footer {
 ═══════════════════════════ */
 #portfolio { padding-top: var(--nav-h); }
 .port-intro {
-  padding: clamp(56px,7vw,88px) var(--gutter) clamp(40px,5vw,64px);
+  padding: clamp(48px,5vw,72px) var(--gutter) clamp(32px,3vw,44px);
   border-bottom:1px solid var(--line);
   display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,5vw,80px);
   align-items:end;
@@ -572,7 +576,7 @@ footer {
 
 /* Filter tabs */
 .filter-bar {
-  padding: 32px var(--gutter) 0;
+  padding: 16px var(--gutter) 0;
   display:flex; gap:4px; flex-wrap:wrap;
   border-bottom:1px solid var(--line);
 }
@@ -587,9 +591,9 @@ footer {
 .filter-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
 
 /* Portfolio grid */
-.port-grid-wrap { padding: clamp(40px,5vw,64px) var(--gutter) clamp(64px,8vw,100px); }
-/* Keeps the last row at normal size instead of stretching it */
-.port-grid::after { content:''; flex:10000 1 0; }
+.port-grid-wrap { padding: clamp(28px,3vw,44px) var(--gutter) clamp(56px,6vw,80px); }
+/* Lets the last row fill the width, but stops one photo on its own from becoming huge */
+.port-grid .photo-card { max-width:calc(var(--r) * var(--h) * 1.6); }
 
 /* Filter hide transition */
 .grid-item.hide {
@@ -603,22 +607,6 @@ footer {
 ═══════════════════════════ */
 #about { padding-top: var(--nav-h); }
 
-.about-hero {
-  padding: clamp(64px,8vw,100px) var(--gutter) clamp(48px,6vw,72px);
-  position:relative; overflow:hidden;
-  border-bottom:1px solid var(--line);
-}
-.about-hero::before {
-  content:'';
-  position:absolute; inset:0;
-  background:
-    radial-gradient(ellipse 70% 60% at 80% 40%, rgba(61,92,56,.18) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 50% at 10% 70%, rgba(200,168,75,.04) 0%, transparent 55%);
-  pointer-events:none;
-}
-.about-hero-inner { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:40px clamp(32px,6vw,96px); }
-.about-hero-inner > div { max-width:680px; }
-.about-hero-inner img { width:clamp(260px,28vw,400px); height:auto; flex:none; }
 .about-hero-title {
   font-family:'EB Garamond',serif;
   font-size:clamp(44px,7vw,84px); font-weight:400; line-height:.95;
@@ -635,7 +623,7 @@ footer {
 .about-body {
   display:grid; grid-template-columns:1fr 1.4fr;
   gap:clamp(48px,6vw,96px);
-  padding: clamp(56px,7vw,88px) var(--gutter);
+  padding: clamp(56px,6vw,80px) var(--gutter);
 }
 .about-portrait {
   position:relative;
@@ -648,6 +636,7 @@ footer {
 }
 .portrait-caption em { font-family:'EB Garamond',serif; font-size:17px; }
 
+.about-story { align-self:center; }
 .about-story h2 {
   line-height:1.1; margin-top:-5px;
   font-family:'EB Garamond',serif; font-size:clamp(26px,3vw,36px);
@@ -677,12 +666,10 @@ footer {
 .kit-note { font-size:14px; color:var(--text-2); line-height:1.7; text-wrap:pretty; }
 
 /* Philosophy */
-.about-philosophy {
-  padding: clamp(56px,7vw,80px) var(--gutter) clamp(64px,8vw,100px);
-  border-top:1px solid var(--line);
-  display:grid; grid-template-columns:1fr 1.4fr; gap:32px clamp(48px,6vw,96px);
-}
-.phil-item + .phil-item { margin-top:36px; }
+.philosophy { padding: clamp(48px,5vw,72px) var(--gutter) clamp(56px,6vw,80px); border-top:1px solid var(--line); }
+.philosophy .section-title { margin-bottom:28px; }
+.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:32px clamp(24px,3vw,44px); }
+.trio img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:var(--at,50% 50%); margin-bottom:22px; }
 .phil-item h3 { font-family:'EB Garamond',serif; font-size:26px; font-weight:400; line-height:1.2; margin-bottom:8px; }
 .phil-item p { font-size:16px; color:var(--text-2); line-height:1.8; max-width:36em; text-wrap:pretty; }
 
@@ -690,25 +677,39 @@ footer {
    PRINTS PAGE
 ═══════════════════════════ */
 #prints { padding-top: var(--nav-h); }
-/* The same pale wall as the framed preview, with both sheets to scale */
+/* The same pale wall as the framed preview, with the three sheets to scale */
 .print-wall {
-  --a3:clamp(170px,26vw,340px);
+  --a3:clamp(170px,26vw,400px);
   display:flex; justify-content:center; align-items:flex-end; gap:clamp(24px,7vw,110px);
   padding:clamp(48px,6vw,84px) var(--gutter);
   background:linear-gradient(#DEDAD1,#CBC6BB); color:var(--deep);
 }
-.print-size { width:var(--a3); }
-.print-size.a4 { width:calc(var(--a3) * .707); }
+.print-size { --w:var(--a3); width:var(--w); }
+.print-size.a4 { --w:calc(var(--a3) * .707); }
+.print-size.a5 { --w:calc(var(--a3) * .5); }
 .print-sheet {
   display:flex; align-items:center; aspect-ratio:297/420; padding:0 7%;
   background:#FAF8F3; box-shadow:0 10px 20px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.2);
 }
 .print-sheet img { width:100%; height:auto; }
-.print-size h2 { font-family:'EB Garamond',serif; font-size:30px; font-weight:400; line-height:1.2; margin-top:22px; }
-.print-size p { font-size:14px; line-height:1.6; }
-.print-size .print-price { font-family:'EB Garamond',serif; font-size:24px; }
-.print-steps { padding-left:1.2em; font-size:16px; color:var(--text-2); line-height:1.8; max-width:36em; }
-.print-steps li + li { margin-top:8px; }
+.print-size h2 { font-family:'EB Garamond',serif; font-size:clamp(23px,2.4vw,30px); white-space:nowrap; font-weight:400; line-height:1.2; margin-top:22px; }
+.print-size p { font-size:14px; line-height:1.6; white-space:nowrap; }
+.print-size .print-price { font-family:'EB Garamond',serif; font-size:24px; margin-top:4px; }
+@media (max-width:700px) {
+  .print-wall { flex-direction:column; align-items:center; gap:32px; }
+  .print-size { display:grid; grid-template-columns:var(--a3) auto; grid-template-rows:1fr auto auto 1fr; column-gap:22px; width:auto; }
+  .print-sheet { grid-row:1 / -1; width:var(--w); justify-self:end; }
+  .print-size > :not(.print-sheet) { grid-column:2; }
+  .print-size h2 { margin-top:0; align-self:end; }
+}
+.print-order { padding: clamp(48px,5vw,72px) var(--gutter); }
+.print-steps { counter-reset:step; list-style:none; margin:28px 0 32px; font-size:16px; color:var(--text-2); line-height:1.7; }
+.print-steps li { text-wrap:balance; counter-increment:step; padding-top:16px; border-top:1px solid var(--line-strong); }
+.print-steps li::before { content:counter(step); display:block; font-family:'EB Garamond',serif; font-size:32px; line-height:1.2; color:var(--gold); }
+.print-info { display:grid; grid-template-columns:1fr 1.6fr; border-top:1px solid var(--line); }
+.print-info .split-photo { min-height:0; }
+.print-notes { display:grid; grid-template-columns:1fr 1fr; align-content:center; gap:36px clamp(28px,4vw,56px); padding:clamp(48px,5vw,80px) var(--gutter); }
+.print-notes .wide { grid-column:1 / -1; }
 
 /* ═══════════════════════════
    CONTACT PAGE
@@ -718,11 +719,10 @@ footer {
   display:grid; grid-template-columns:1fr 1.3fr;
   min-height:calc(100vh - var(--nav-h));
 }
-.contact-left {
-  padding: clamp(56px,7vw,88px) var(--gutter);
-  background: var(--forest);
-  display:flex; flex-direction:column; justify-content:space-between;
-}
+.contact-left { background:var(--forest); display:flex; flex-direction:column; }
+.contact-left > div { padding: clamp(48px,5vw,72px) var(--gutter) clamp(36px,4vw,56px); }
+/* Fills whatever height the form leaves over */
+.contact-photo { flex:1 1 300px; min-height:300px; width:100%; height:0; object-fit:cover; object-position:40% 40%; }
 .contact-title {
   font-family:'EB Garamond',serif;
   font-size:clamp(44px,6vw,72px); font-weight:400; line-height:.95;
@@ -744,13 +744,9 @@ footer {
 }
 .c-val a { display:inline-flex; align-items:center; min-height:44px; margin:-10px 0; text-decoration:none; transition:color .2s; }
 .c-val a:hover { color:var(--gold); }
-.contact-tagline {
-  font-family:'EB Garamond',serif; font-style:italic;
-  font-size:18px; color:var(--text-3); margin-top:40px;
-}
 
 .contact-right {
-  padding: clamp(56px,7vw,88px) var(--gutter);
+  padding: clamp(48px,5vw,72px) var(--gutter);
 }
 .contact-form-title {
   scroll-margin-top:calc(var(--nav-h) + 24px); outline:none;
@@ -817,7 +813,7 @@ footer {
 @media (max-width:1180px) {
   /* arrows in the bottom corners, clear of the photo and its title */
   #lightbox { padding-bottom:96px; }
-  .lb-nav { position:fixed; z-index:2; top:auto; bottom:14px; transform:none; background:var(--scrim); }
+  .lb-nav { z-index:2; top:auto; bottom:14px; transform:none; background:var(--scrim); }
   .lb-prev { left:8px; }
   .lb-next { right:8px; }
   #lb-img { max-width:88vw; max-height:max(45vh, min(62vh, 100vh - 370px)); }
@@ -836,27 +832,37 @@ footer {
   .hero-scroll { position:relative; right:auto; bottom:auto; text-align:left; padding:0 var(--gutter) 28px; }
   #nav-toggle { display:flex; }
 
-  .statement { grid-template-columns:1fr; gap:32px; }
+  .statement { grid-template-columns:1fr; }
+  .statement .split-photo { min-height:0; aspect-ratio:3/2; }
   .port-intro { grid-template-columns:1fr; gap:24px; }
 
-  .about-body { grid-template-columns:1fr; }
-  .about-portrait { max-width:300px; }
-  .about-philosophy { grid-template-columns:1fr; }
+  .print-info { grid-template-columns:1fr; }
+  .print-info .split-photo { aspect-ratio:16/9; }
 
   .contact-layout { grid-template-columns:1fr; }
-  .contact-left { padding-bottom:40px; }
+  .contact-left { flex-direction:row; }
+  .contact-left > div { flex:1; }
+  .contact-photo { flex:1; width:50%; min-height:0; height:auto; object-position:22% 50%; }
 }
 
 @media (max-width:600px) {
   .gallery { --h:170px; gap:24px 12px; }
-  .port-grid::after { content:none; }
+  .featured-grid { --h:170px !important; }
+  .port-grid .photo-card { max-width:none; }
+  .only-phone { display:block; }
+  .only-wide { display:none; }
   .photo-title { font-size:17px; }
   .filter-btn { padding:10px 8px; letter-spacing:.06em; }
-  .about-portrait { max-width:none; }
-  .about-hero-inner { flex-direction:column; align-items:stretch; }
-  .about-hero-inner img { width:100%; }
+  .split, .trio, .print-notes, .about-body { grid-template-columns:1fr; }
+  .contact-photo { display:none; }
+  .split-photo, .statement .split-photo { aspect-ratio:4/5; }
+  .print-info .split-photo { aspect-ratio:16/9; }
+  .about-portrait { order:1; }
+  .trio .phil-item { display:grid; grid-template-columns:104px 1fr; column-gap:18px; }
+  .trio .phil-item img { grid-row:1 / 3; margin:4px 0 0; }
   .about-kit { grid-template-columns:1fr; }
 
+  .lb-close { right:var(--gutter); }
   #lb-img { max-width:96vw; max-height:40vh; }
   #lightbox.framed:not(.zoomed) #lb-img { max-height:40vh; }
   .lb-body { max-width:96vw; }
@@ -914,14 +920,14 @@ footer {
       <div class="lb-meta-left">
         <h2 id="lb-title"></h2>
         <div id="lb-tag"></div>
+        <div id="lb-place"></div>
         <div id="lb-desc"></div>
         <div class="lb-actions">
           <button id="lb-enquire" class="btn btn-solid" onclick="enquireFromLb()">Ask about this print</button>
           <button id="lb-frame" class="btn btn-outline" onclick="toggleFrame()">See it framed</button>
         </div>
-        <div id="lb-price">A4 £35, A3 £55. UK delivery included.</div>
+        <div id="lb-price"><span>Three sizes, from 14.8 × 21cm (5.8 × 8.3in) £22</span> <span>to 29.7 × 42cm (11.7 × 16.5in) £55.</span> <span>UK delivery included.</span></div>
         <div id="lb-frame-note" hidden>Framed preview only, not to scale.</div>
-        <div id="lb-exif"></div>
       </div>
       <div id="lb-more">
         <h2>More like this</h2>
@@ -980,8 +986,8 @@ footer {
       <p class="hero-tagline">Still. Wild. True.</p>
       <p class="hero-place">Wildlife from the Surrey Hills and beyond. Prints available.</p>
       <div class="hero-btns">
-        <a href="#portfolio" class="btn btn-solid">View Portfolio</a>
-        <a href="#about" class="btn btn-outline">About the Work</a>
+        <a href="#portfolio" class="btn btn-solid">View portfolio</a>
+        <a href="#about" class="btn btn-outline">About the work</a>
       </div>
     </div>
     <div class="hero-scroll">
@@ -990,7 +996,12 @@ footer {
     </div>
   </section>
 
-  <section class="statement">
+  <section class="statement split">
+    <picture class="split-photo" style="--at:62% 50%">
+      <source media="(max-width:600px)" srcset="images/small/squirrel.webp 640w, images/large/squirrel.webp 1650w" sizes="100vw" width="1650" height="2200">
+      <img src="images/small/muntjac.webp" srcset="images/small/muntjac.webp 720w, images/large/muntjac.webp 2200w" sizes="(max-width:900px) 100vw, 66vw" width="2200" height="1467" alt="" loading="lazy">
+    </picture>
+    <div class="split-text">
     <blockquote class="statement-quote">
       “The best wildlife photography happens when you stop chasing the shot and start <em>paying attention.</em>”
     </blockquote>
@@ -999,15 +1010,16 @@ footer {
       <p>I stop. I wait. I come back.</p>
       <a href="#portfolio" class="btn btn-outline" style="margin-top:8px;">Find a print you like</a>
     </div>
+    </div>
   </section>
 
   <section class="selected">
     <div class="selected-header">
       <div>
-        <h2 class="section-title">Recent<br><em>images</em></h2>
+        <h2 class="section-title">Recent <em>images</em></h2>
         <p class="gallery-note">Open any photo to read its story or ask about a print.</p>
       </div>
-      <a href="#portfolio" class="view-all">Full Portfolio</a>
+      <a href="#portfolio" class="view-all">Full portfolio</a>
     </div>
 
     <div class="featured-grid gallery">
@@ -1026,15 +1038,25 @@ footer {
         <span class="photo-title">Ghost</span>
         <span class="photo-species">Fallow Deer</span>
       </a>
-      <a class="photo-card feat-card photo-reveal rd2" style="--r:2.350" href="#home/surrey-gold">
+      <a class="photo-card feat-card photo-reveal rd2 only-wide" style="--r:2.350" href="#home/surrey-gold">
         <span class="photo-frame"><img src="images/small/wagtail.webp" srcset="images/small/wagtail.webp 1129w, images/large/wagtail.webp 2200w" sizes="(max-width:600px) 95vw, 63vw" alt="" loading="lazy"></span>
         <span class="photo-title">Surrey Gold</span>
         <span class="photo-species">Grey Wagtail</span>
       </a>
-      <a class="photo-card feat-card photo-reveal rd3" style="--r:1.334" href="#home/the-uninvited-guest">
+      <a class="photo-card feat-card photo-reveal rd3 only-wide" style="--r:1.334" href="#home/the-uninvited-guest">
         <span class="photo-frame"><img src="images/small/goose.webp" srcset="images/small/goose.webp 640w, images/large/goose.webp 2200w" sizes="(max-width:600px) 95vw, 36vw" alt="" loading="lazy"></span>
         <span class="photo-title">The Uninvited Guest</span>
         <span class="photo-species">Egyptian Goose</span>
+      </a>
+      <a class="photo-card feat-card photo-reveal rd2 only-phone" style="--r:0.750" href="#home/top-spot">
+        <span class="photo-frame"><img src="images/small/stonechat.webp" srcset="images/small/stonechat.webp 640w, images/large/stonechat.webp 1650w" sizes="50vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Top Spot</span>
+        <span class="photo-species">Stonechat</span>
+      </a>
+      <a class="photo-card feat-card photo-reveal rd3 only-phone" style="--r:0.750" href="#home/small-wonder">
+        <span class="photo-frame"><img src="images/small/longtailedtit.webp" srcset="images/small/longtailedtit.webp 640w, images/large/longtailedtit.webp 1650w" sizes="50vw" alt="" loading="lazy"></span>
+        <span class="photo-title">Small Wonder</span>
+        <span class="photo-species">Long-tailed Tit</span>
       </a>
     </div>
     <a href="#portfolio" class="btn btn-solid" style="margin-top:40px;">See all 25 photographs</a>
@@ -1203,37 +1225,48 @@ footer {
   <div class="port-intro">
     <h1 class="port-title">Prints<br><em>for your wall</em></h1>
     <div class="port-desc">
-      <p>Every photograph comes in two sizes, printed when you order it. UK delivery is included in the price.</p>
-      <p>Your photo is never cropped to fit. It has a white border, so it goes straight into a standard A4 or A3 frame.</p>
+      <p>Every photograph comes in three sizes, printed when you order it. UK delivery is included in the price.</p>
+      <p>Your photo is never cropped to fit. It has a white border, so it goes straight into a standard frame.</p>
     </div>
   </div>
 
   <div class="print-wall">
+    <div class="print-size a5">
+      <div class="print-sheet"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="172px" width="1760" height="2200" alt="“Already Home”, a robin singing among pink blossom, printed on 14.8 by 21cm paper with a white border"></div>
+      <h2>14.8 × 21cm</h2>
+      <p>5.8 × 8.3 inches</p>
+      <p class="print-price">£22</p>
+    </div>
     <div class="print-size a4">
-      <div class="print-sheet"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="210px" width="1760" height="2200" alt="“Already Home”, a robin singing among pink blossom, printed on A4 paper with a white border"></div>
-      <h2>A4</h2>
+      <div class="print-sheet"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="244px" width="1760" height="2200" alt="The same photograph on 21 by 29.7cm paper"></div>
+      <h2>21 × 29.7cm</h2>
+      <p>8.3 × 11.7 inches</p>
       <p class="print-price">£35</p>
-      <p>21 × 29.7cm</p>
     </div>
     <div class="print-size">
-      <div class="print-sheet"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="300px" width="1760" height="2200" alt="The same photograph on A3 paper, twice the area"></div>
-      <h2>A3</h2>
+      <div class="print-sheet"><img src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="344px" width="1760" height="2200" alt="The same photograph on 29.7 by 42cm paper"></div>
+      <h2>29.7 × 42cm</h2>
+      <p>11.7 × 16.5 inches</p>
       <p class="print-price">£55</p>
-      <p>29.7 × 42cm</p>
     </div>
   </div>
 
-  <div class="about-philosophy">
-    <div>
-      <h2 class="section-title" style="margin-bottom:28px;">How to order</h2>
-      <ol class="print-steps">
+  <div class="print-order">
+    <h2 class="section-title">How to order</h2>
+    <ol class="print-steps trio" role="list">
         <li>Open a photo you like and choose “Ask about this print”.</li>
         <li>I’ll reply within 48 hours to confirm the total and how to pay.</li>
         <li>Once you’ve paid, your print is made and posted to you.</li>
-      </ol>
-      <a href="#portfolio" class="btn btn-solid" style="margin-top:28px;">Choose a photo</a>
-    </div>
-    <div>
+    </ol>
+    <a href="#portfolio" class="btn btn-solid">Choose a photo</a>
+  </div>
+
+  <div class="print-info">
+    <picture class="split-photo" style="--at:72% 50%">
+      <source media="(max-width:900px)" srcset="images/small/egret.webp 853w, images/large/egret.webp 2200w" sizes="100vw" width="2200" height="1237">
+      <img src="images/small/stonechat.webp" srcset="images/small/stonechat.webp 640w, images/large/stonechat.webp 1650w" sizes="40vw" width="1650" height="2200" alt="" loading="lazy">
+    </picture>
+    <div class="print-notes">
       <div class="phil-item">
         <h3>Paper</h3>
         <p>Hahnemühle Photo Rag, a heavy matt paper made from 100% cotton (308gsm). It has no shine, so it’s easy to look at in a bright room. Printed with pigment inks by a specialist lab in London.</p>
@@ -1244,15 +1277,15 @@ footer {
       </div>
       <div class="phil-item">
         <h3>Frames</h3>
-        <p>Prints come unframed. “See it framed” on each photo gives you an idea of how it could look.</p>
-      </div>
-      <div class="phil-item">
-        <h3>Damaged or not for you?</h3>
-        <p>If your print arrives damaged, send me a photo of it and I’ll replace or refund it. If you change your mind, tell me within 14 days of it arriving and post it back undamaged for a full refund. You pay the return postage.</p>
+        <p>Prints come unframed. Shops usually label frames for these sizes A5, A4 and A3. “See it framed” on each photo gives you an idea of how it could look.</p>
       </div>
       <div class="phil-item">
         <h3>Something bigger?</h3>
-        <p>Some photos have enough detail to print larger than A3. <a href="#contact">Ask me</a> about the one you have in mind.</p>
+        <p>Some photos have enough detail to print larger than <span class="nowrap">29.7 × 42cm</span> <span class="nowrap">(11.7 × 16.5 inches).</span> <a href="#contact">Ask me</a> about the one you have in mind.</p>
+      </div>
+      <div class="phil-item wide">
+        <h3>Damaged or not for you?</h3>
+        <p>If your print arrives damaged, send me a photo of it and I’ll replace or refund it. If you change your mind, tell me within 14 days of it arriving and post it back undamaged for a full refund. You pay the return postage.</p>
       </div>
     </div>
   </div>
@@ -1264,23 +1297,21 @@ footer {
 ══════════════════════════════ -->
 <div id="about" class="page">
 
-  <div class="about-hero">
-    <div class="about-hero-inner">
-      <div>
+  <div class="split">
+    <div class="split-text">
       <h1 class="about-hero-title">
         Through the<br>office <em>skylight</em>
       </h1>
       <p class="about-hero-intro">
         That’s how I photographed this red kite. I’d tracked it in the distance towards Botley Hill, and it was a long wait before it came close enough.
       </p>
-      </div>
-      <img src="images/small/kite.webp" srcset="images/small/kite.webp 640w, images/large/kite.webp 1760w" sizes="(max-width:600px) 90vw, 400px" width="1760" height="2200" alt="A red kite in flight, wings spread, looking down">
     </div>
+    <div class="split-photo" style="--at:50% 42%"><img src="images/small/kite.webp" srcset="images/small/kite.webp 640w, images/large/kite.webp 1760w" sizes="(max-width:600px) 100vw, 50vw" width="1760" height="2200" alt="A red kite in flight, wings spread, looking down"></div>
   </div>
 
   <div class="about-body">
     <div class="about-portrait">
-      <img src="images/large/bluetitreeds.webp" srcset="images/small/bluetitreeds.webp 640w, images/large/bluetitreeds.webp 1760w" sizes="(max-width:900px) 300px, 40vw" width="1760" height="2200" alt="A blue tit perched on a bulrush head" loading="lazy">
+      <img src="images/large/bluetitreeds.webp" srcset="images/small/bluetitreeds.webp 640w, images/large/bluetitreeds.webp 1760w" sizes="(max-width:600px) 90vw, 40vw" width="1760" height="2200" alt="A blue tit perched on a bulrush head" loading="lazy">
       <div class="portrait-caption">
         <em>Before I Knew What I Was Doing</em>, Beddington Park.<br>
         My favourite photograph.
@@ -1316,18 +1347,21 @@ footer {
     </div>
   </dl>
 
-  <div class="about-philosophy">
+  <div class="philosophy">
     <h2 class="section-title">Philosophy</h2>
-    <div>
+    <div class="trio">
       <div class="phil-item">
+        <img style="--at:50% 62%" src="images/small/robinblossom.webp" srcset="images/small/robinblossom.webp 640w, images/large/robinblossom.webp 1760w" sizes="(max-width:600px) 160px, 30vw" width="1760" height="2200" alt="A robin singing among pink blossom" loading="lazy">
         <h3>Listen first</h3>
         <p>A robin singing loudly stopped me on an evening walk. Following birdsong brought me face to face with a roe deer. Often the sound comes before the picture.</p>
       </div>
       <div class="phil-item">
+        <img style="--at:70% 50%" src="images/small/heronpond.webp" srcset="images/small/heronpond.webp 720w, images/large/heronpond.webp 2200w" sizes="(max-width:600px) 160px, (min-width:1500px) 45vw, 30vw" width="2200" height="1467" alt="A grey heron standing among lily pads" loading="lazy">
         <h3>Patience as technique</h3>
         <p>Stillness is a technical skill, not a personality trait. The photographers who move least see most.</p>
       </div>
       <div class="phil-item">
+        <img style="--at:50% 40%" src="images/small/parakeet.webp" srcset="images/small/parakeet.webp 640w, images/large/parakeet.webp 1903w" sizes="(max-width:600px) 160px, 30vw" width="1903" height="2200" alt="A green parakeet hanging headfirst down a tree trunk" loading="lazy">
         <h3>The unusual moment</h3>
         <p>The standard three-quarter profile is familiar. The headfirst parakeet, the heron half-dissolved in reeds — these are worth waiting for.</p>
       </div>
@@ -1361,7 +1395,7 @@ footer {
           </div>
         </div>
       </div>
-      <div class="contact-tagline">Still. Wild. True.</div>
+      <img class="contact-photo" src="images/small/egret.webp" srcset="images/small/egret.webp 853w, images/large/egret.webp 2200w" sizes="45vw" width="2200" height="1237" alt="" loading="lazy">
     </div>
 
     <div class="contact-right">
@@ -1396,9 +1430,10 @@ footer {
           <label for="f-size">Print size</label>
           <select id="f-size" name="size">
             <option>Not sure yet</option>
-            <option>A4, £35</option>
-            <option>A3, £55</option>
-            <option>Larger than A3</option>
+            <option>14.8 × 21cm (5.8 × 8.3in), £22</option>
+            <option>21 × 29.7cm (8.3 × 11.7in), £35</option>
+            <option>29.7 × 42cm (11.7 × 16.5in), £55</option>
+            <option>Something larger</option>
           </select>
         </div>
         <div class="form-group">
@@ -1406,7 +1441,7 @@ footer {
           <textarea id="f-msg" name="message" required placeholder="Tell me about your enquiry…"></textarea>
         </div>
         <p class="form-note">Not sure about size? Tell me where it will hang. I’ll reply within 48 hours.</p>
-        <button type="submit" class="btn btn-solid" style="margin-top:20px;" id="f-send">Send Message</button>
+        <button type="submit" class="btn btn-solid" style="margin-top:20px;" id="f-send">Send message</button>
         <p class="form-error" id="form-error" role="alert" hidden></p>
       </form>
       <div class="form-success" id="form-success" role="status" tabindex="-1">
@@ -1438,13 +1473,6 @@ footer {
    IMAGE DATA
 ═══════════════════════════ */
 const IMAGES = [
-  // Home featured (indices 0–4)
-  { title:'The Moment It Looked Back',        full:'images/large/kite.webp',        species:'Red Kite',            loc:"Farthing Downs",       time:'12:30', desc:"Shot through the skylight in my office after tracking it in the distance towards Botley Hill. A long wait before it came close enough." },
-  { title:'Already Home',                     full:'images/large/robinblossom.webp',species:'European Robin',      loc:'Marden Park',          time:'17:19', desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
-  { title:'Ghost',                            full:'images/large/deer.webp',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
-  { title:'Surrey Gold',                      full:'images/large/wagtail.webp',     species:'Grey Wagtail',        loc:'Beddington Park',      time:'10:48', desc:"I’d gone to Beddington Park hoping to find a Kingfisher along the stream. Found a Grey Wagtail instead. Sometimes the consolation prize is better." },
-  { title:'The Uninvited Guest',              full:'images/large/goose.webp',       species:'Egyptian Goose',      loc:'Sevenoaks Nature Reserve',time:'08:18', desc:"A cold, misty morning at Sevenoaks Nature Reserve." },
-  // Portfolio grid (indices 5+)
   { title:'Already Home',                     full:'images/large/robinblossom.webp',species:'European Robin',      loc:'Marden Park',          time:'17:19', desc:"Out for an evening walk with my partner. The robin was singing so loudly I had to stop and find it. This was the reward." },
   { title:'Top Spot',                         full:'images/large/stonechat.webp', species:'Stonechat', loc:'Thursley Common', time:'06:04', desc:"I love how small it looks up there, and how little it seems to mind. Feathers fluffed, soft light behind it, the whole common to itself." },
   { title:'Ghost',                            full:'images/large/deer.webp',        species:'Fallow Deer',         loc:'Knole Park, Kent',     time:'08:47', desc:"Knole Park, Kent. Arrived before sunrise and spent hours searching before this. Very lucky." },
@@ -1456,7 +1484,7 @@ const IMAGES = [
   { title:'Robin Singing on Branch',          full:'images/large/robinbranch.webp', species:'European Robin',      loc:"Blanchman’s Farm",     time:'09:20', desc:"A morning at Blanchman’s — the hedgerows were busy and this robin was making sure everyone knew it." },
   { title:'Still',                            full:'images/large/heron.webp',       species:'Grey Heron',          loc:"Blanchman’s Farm",     time:'13:05', desc:"The heron had spotted me and retreated into cover. I got down low and waited for it to peek back out." },
   { title:'Low and Fast',                     full:'images/large/egret.webp',       species:'Little Egret',        loc:"Blanchman’s Farm",     time:'07:38', desc:"Shot as the sun was coming up. I watched the bird for a while before it finally gave me the right background." },
-  { title:'After Rain',                       full:'images/large/robinstump.webp',  species:'European Robin',      loc:'Knole Park, Kent',     time:'10:27', desc:"Same trip to Knole Park as \"Ghost\". The sun had just come up and I’d been sitting in the cold waiting for small birds to come and take a seat." },
+  { title:'After Rain',                       full:'images/large/robinstump.webp',  species:'European Robin',      loc:'Knole Park, Kent',     time:'10:27', desc:"Same trip to Knole Park as “Ghost”. The sun had just come up and I’d been sitting in the cold waiting for small birds to come and take a seat." },
   { title:'Just the Gull',                    full:'images/large/gull.webp',        species:'Black-headed Gull',        loc:'Beddington Farmlands', time:'12:43', desc:"A quiet afternoon at Beddington Farmlands. The white bird against the yellow reeds in the background caught my eye." },
   { title:'White on White',                   full:'images/large/swan.webp',        species:'Mute Swan',           loc:'Surrey Hills AONB',    time:'05:50', desc:"Probably the first photo I took, looked at, and smiled. A cold and misty morning — totally worth it." },
   { title:'Mirror',                           full:'images/large/grebe.webp', species:'Little Grebe', loc:'Thursley Common', time:'06:42', desc:"Some mornings ask you to be quiet. Just a little grebe, its reflection, and me trying not to breathe too loudly." },
@@ -1485,14 +1513,17 @@ let jumpToForm = false; // set when arriving at the form from a photo
 const overlay = document.getElementById('page-overlay');
 
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const allPhotos = IMAGES.slice(5); // the first five repeat on the home page
+const allPhotos = IMAGES;
+/* The home page shows a slightly different set on phones, so go by the cards on show */
+const homePhotos = () => [...document.querySelectorAll('.feat-card')].filter(c => getComputedStyle(c).display !== 'none')
+  .map(c => allPhotos.find(d => c.getAttribute('href') === '#home/' + slug(d.title)));
 
 function readHash() {
   const [p, photo] = location.hash.slice(1).split('/');
   const page = Object.hasOwn(PAGES, p) ? p : 'home';
   const find = set => photo ? set.findIndex(d => slug(d.title) === photo) : -1;
   const all  = page === 'home' || page === 'portfolio' ? allPhotos : [];
-  const set  = page === 'home' ? IMAGES.slice(0,5) : all.filter(inFilter);
+  const set  = page === 'home' ? homePhotos() : all.filter(inFilter);
   // A link to a photo outside the current filter still opens, among all photos
   return find(set) < 0 ? { page, set:all, idx:find(all) } : { page, set, idx:find(set) };
 }
@@ -1749,7 +1780,7 @@ function renderLb() {
   document.getElementById('lb-tag').textContent     = d.species;
   document.getElementById('lb-title').textContent   = d.title;
   document.getElementById('lb-desc').textContent    = d.desc;
-  document.getElementById('lb-exif').textContent    = [d.loc, d.time].filter(Boolean).join(', ');
+  document.getElementById('lb-place').textContent   = [d.loc, d.time].filter(Boolean).join(', ');
   document.getElementById('lb-counter').textContent = `${lbIdx+1} / ${lbSet.length}`;
   showSimilar(d);
   lb.scrollTop = 0;
@@ -1757,13 +1788,14 @@ function renderLb() {
   return ready;
 }
 
-/* Similar photos: same animal first, then the same kind, then the same place */
+/* Similar photos: same animal first, then the same kind, then the same place, then any other bird or mammal */
 const KINDS = [/Robin|Tit|Sparrow|Wagtail|Greenfinch|Stonechat/, /Heron|Egret|Swan|Duck|Coot|Goose|Gull|Cormorant|Grebe/, /Deer|Squirrel|Fox/];
 function likeness(a, b) {
   const animal = d => d.species.split(' ').pop();
   return (animal(a) === animal(b) ? 4 : 0)
     + (KINDS.some(k => k.test(a.species) && k.test(b.species)) ? 2 : 0)
-    + (a.loc && a.loc === b.loc ? 1 : 0);
+    + (a.loc && a.loc === b.loc ? 1 : 0)
+    + (cardFor(a).dataset.cat === cardFor(b).dataset.cat ? .5 : 0);
 }
 function showSimilar(d) {
   const similar = allPhotos.filter(o => o.title !== d.title && likeness(d, o))
@@ -1988,7 +2020,7 @@ async function submitForm(e) {
     showFormError(true, data);
   }
   send.disabled = false;
-  send.textContent = 'Send Message';
+  send.textContent = 'Send message';
 }
 
 /* ═══════════════════════════
